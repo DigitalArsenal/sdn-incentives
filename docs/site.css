@@ -17,7 +17,14 @@
   --muted: #8e8e93;
   --accent: #f5a524;
   --alert: #ff3b30;
-  --alert-soft: rgba(255, 59, 48, 0.1);
+  --notice-bg: radial-gradient(120% 150% at 0% 0%, rgba(255, 59, 48, 0.11), rgba(255, 59, 48, 0) 52%), rgba(22, 22, 24, 0.84);
+  --notice-border: rgba(255, 59, 48, 0.28);
+  --notice-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07), 0 20px 50px rgba(0, 0, 0, 0.45);
+  --notice-icon-bg: rgba(255, 59, 48, 0.13);
+  --notice-icon-border: rgba(255, 59, 48, 0.32);
+  --notice-label: #a1a1a6;
+  --notice-cell: rgba(255, 255, 255, 0.03);
+  --notice-cell-border: rgba(255, 255, 255, 0.08);
   --signal: #59d9ff;
   --accent-soft: rgba(245, 165, 36, 0.14);
   --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
@@ -47,6 +54,15 @@
   --muted: #6e6e73;
   --accent: #c77d00;
   --accent-soft: rgba(199, 125, 0, 0.12);
+  --alert: #c92a22;
+  --notice-bg: radial-gradient(120% 150% at 0% 0%, rgba(215, 38, 30, 0.05), rgba(215, 38, 30, 0) 52%), #fff;
+  --notice-border: rgba(215, 38, 30, 0.24);
+  --notice-shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 16px 40px rgba(0, 0, 0, 0.07);
+  --notice-icon-bg: rgba(215, 38, 30, 0.07);
+  --notice-icon-border: rgba(215, 38, 30, 0.26);
+  --notice-label: #5f5f64;
+  --notice-cell: rgba(0, 0, 0, 0.02);
+  --notice-cell-border: rgba(0, 0, 0, 0.09);
   --wash: rgba(0, 0, 0, 0.05);
   --row: rgba(0, 0, 0, 0.028);
   --hi-bg: #1d1d1f;
@@ -82,7 +98,11 @@ h1 { font-size: clamp(36px, 6vw, 64px); line-height: 1.04; letter-spacing: -0.03
 h2 { font-size: clamp(28px, 4vw, 40px); line-height: 1.15; letter-spacing: -0.02em; font-weight: 700; text-wrap: balance; }
 h3 { font-size: 19px; line-height: 1.3; font-weight: 600; }
 .lede { font-size: clamp(17px, 2vw, 21px); color: var(--text-2); max-width: 680px; margin: 0 auto; }
-.hero { display: grid; gap: 18px; justify-items: center; text-align: center; padding-top: 56px; padding-bottom: 28px; }
+.hero { display: grid; gap: 18px; justify-items: center; text-align: center; padding-top: 24px; padding-bottom: 24px; }
+.hero .lede { max-width: 980px; font-size: clamp(17px, 1.5vw, 19px); text-wrap: balance; }
+/* The reel takes what the title leaves of the first screen, up to 980px wide, and keeps
+   the headline of the notice below it in view above the stack footer. */
+.hero .reel-frame { width: min(100%, 980px, max(560px, calc((100svh - 396px) * 16 / 9))); max-width: 100%; margin-top: 6px; }
 
 /* Reading column */
 .prose { max-width: 760px; margin: 0 auto; }
@@ -116,16 +136,36 @@ h3 { font-size: 19px; line-height: 1.3; font-weight: 600; }
 .sdn-header-cta:hover { filter: brightness(1.08); }
 @media (max-width: 520px) { .sdn-header-cta { padding: 6px 11px; font-size: 12px; } }
 
-/* The warning. Red is used for danger only and always beside an icon or a word. */
-.warning { max-width: 860px; margin: 8px auto 0; padding: 26px 28px; border: 2px solid var(--alert); border-radius: var(--radius); background: linear-gradient(var(--alert-soft), var(--alert-soft)), var(--panel-solid); text-align: left; }
-.warning-head { display: flex; align-items: center; gap: 14px; margin-bottom: 12px; }
-.warning-head svg { flex: none; width: 34px; height: 34px; color: var(--alert); }
-.warning h2 { font-size: clamp(22px, 3vw, 28px); }
-.tag-alert { display: inline-block; margin-bottom: 4px; padding: 2px 9px; border-radius: 6px; background: var(--alert); color: #000; font-size: 11.5px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
-.warning ul { padding-left: 20px; display: grid; gap: 7px; }
-.warning li, .warning p { font-size: 16px; color: var(--text); }
-.warning p { margin-top: 14px; color: var(--text-2); }
-@media (max-width: 620px) { .warning { padding: 20px 18px; } }
+/* The pre-issuance notice. Red is used for danger only and always beside an icon or a word:
+   here it tints the icon, the hairline and one corner, and the words carry the message. */
+.notice { max-width: 980px; margin: 0 auto; padding: 22px 24px; border: 1px solid var(--notice-border); border-radius: 18px; background: var(--notice-bg); box-shadow: var(--notice-shadow); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); text-align: left; }
+.notice-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 20px; }
+.notice-title { display: flex; align-items: center; gap: 14px; min-width: 0; }
+.notice-icon { flex: none; display: grid; place-items: center; width: 38px; height: 38px; border: 1px solid var(--notice-icon-border); border-radius: 50%; background: var(--notice-icon-bg); color: var(--alert); }
+.notice-icon svg { display: block; width: 20px; height: 20px; }
+.notice-eyebrow { font: 600 11px/1.4 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--notice-label); }
+.notice h2 { margin-top: 2px; font-size: clamp(20px, 2.4vw, 24px); line-height: 1.2; letter-spacing: -0.015em; }
+.notice-link { flex: none; padding: 8px 15px; border: 1px solid var(--border-strong); border-radius: 999px; font-size: 13.5px; font-weight: 600; line-height: 1.35; color: var(--text); text-decoration: none; transition: background .18s, transform .18s; }
+.notice-link:hover { background: var(--wash); transform: translateY(-1px); }
+.notice-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-top: 18px; }
+.notice-grid > div { padding: 13px 15px 14px; border: 1px solid var(--notice-cell-border); border-radius: var(--radius-sm); background: var(--notice-cell); }
+.notice-grid dt { font: 500 11px/1.4 var(--font-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--notice-label); }
+.notice-grid dd { margin-top: 5px; font-size: 15px; font-weight: 600; line-height: 1.35; color: var(--text); text-wrap: balance; }
+/* A value breaks between its two halves first, and inside a half only when a cell is narrow. */
+.notice-grid dd span { display: inline-block; }
+.notice-foot { margin-top: 16px; font-size: 13.5px; line-height: 1.55; color: var(--text-2); }
+/* Positioned, so the shadow of the notice stays behind the buttons. */
+.notice + .actions { position: relative; margin-top: 26px; }
+@media (prefers-reduced-motion: reduce) { .notice-link { transition: none; } .notice-link:hover { transform: none; } }
+@media (max-width: 760px) { .notice-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 620px) {
+  .notice { padding: 18px 16px; }
+  .notice-link { margin-left: 52px; }
+  .notice-grid { gap: 8px; }
+  .notice-grid > div { padding: 11px 12px 12px; }
+  .notice-grid dd { font-size: 14.5px; }
+}
+@media (max-width: 359px) { .notice-link { margin-left: 0; } .notice-grid { grid-template-columns: minmax(0, 1fr); } }
 
 /* Cards */
 .grid { display: grid; gap: 16px; }
@@ -138,6 +178,7 @@ h3 { font-size: 19px; line-height: 1.3; font-weight: 600; }
 .card p + p, .card ul { margin-top: 10px; }
 .card ul { padding-left: 18px; display: grid; gap: 6px; }
 .card .eq { font-size: 15.5px; padding: 12px 14px; }
+.card b, .steps b, .fine b { color: var(--text); font-weight: 600; }
 * + .grid { margin-top: 24px; }
 
 /* Numbered steps */
@@ -215,7 +256,7 @@ details.more > .body ul { padding-left: 20px; display: grid; gap: 6px; }
 
 tbody th small { display: block; margin-top: 2px; font-weight: 400; font-size: 12.5px; color: var(--muted); }
 tbody th a { font-weight: 500; font-size: 13.5px; color: var(--text-2); text-decoration: underline; text-underline-offset: 2px; }
-td sup a, .prose sup a, .fine sup a { color: var(--accent); text-decoration: none; }
+td sup a, .prose sup a, .fine sup a, .card sup a { color: var(--accent); text-decoration: none; }
 sup { font-size: 0.72em; line-height: 0; }
 .sources { max-width: 860px; margin: 56px auto 0; font-size: 13.5px; color: var(--muted); }
 .sources h3 { font-size: 16px; color: var(--text); margin-bottom: 6px; }
