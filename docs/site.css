@@ -17,14 +17,9 @@
   --muted: #8e8e93;
   --accent: #f5a524;
   --alert: #ff3b30;
-  --notice-bg: radial-gradient(120% 150% at 0% 0%, rgba(255, 59, 48, 0.11), rgba(255, 59, 48, 0) 52%), rgba(22, 22, 24, 0.84);
-  --notice-border: rgba(255, 59, 48, 0.28);
-  --notice-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07), 0 20px 50px rgba(0, 0, 0, 0.45);
-  --notice-icon-bg: rgba(255, 59, 48, 0.13);
-  --notice-icon-border: rgba(255, 59, 48, 0.32);
-  --notice-label: #a1a1a6;
-  --notice-cell: rgba(255, 255, 255, 0.03);
-  --notice-cell-border: rgba(255, 255, 255, 0.08);
+  --banner-bg: rgba(24, 20, 14, 0.90);
+  --banner-bg-hover: rgba(34, 28, 18, 0.95);
+  --banner-pill-border: rgba(245, 165, 36, 0.40);
   --signal: #59d9ff;
   --accent-soft: rgba(245, 165, 36, 0.14);
   --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
@@ -55,14 +50,9 @@
   --accent: #c77d00;
   --accent-soft: rgba(199, 125, 0, 0.12);
   --alert: #c92a22;
-  --notice-bg: radial-gradient(120% 150% at 0% 0%, rgba(215, 38, 30, 0.05), rgba(215, 38, 30, 0) 52%), #fff;
-  --notice-border: rgba(215, 38, 30, 0.24);
-  --notice-shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 16px 40px rgba(0, 0, 0, 0.07);
-  --notice-icon-bg: rgba(215, 38, 30, 0.07);
-  --notice-icon-border: rgba(215, 38, 30, 0.26);
-  --notice-label: #5f5f64;
-  --notice-cell: rgba(0, 0, 0, 0.02);
-  --notice-cell-border: rgba(0, 0, 0, 0.09);
+  --banner-bg: rgba(245, 239, 226, 0.94);
+  --banner-bg-hover: rgba(240, 231, 212, 0.98);
+  --banner-pill-border: rgba(199, 125, 0, 0.38);
   --wash: rgba(0, 0, 0, 0.05);
   --row: rgba(0, 0, 0, 0.028);
   --hi-bg: #1d1d1f;
@@ -84,12 +74,58 @@ body {
 }
 a { color: inherit; }
 code { font-family: var(--font-mono); font-size: 0.9em; background: var(--inline-code); border-radius: 5px; padding: 1px 5px; overflow-wrap: anywhere; }
-[id] { scroll-margin-top: calc(var(--sdn-stack-header-height, 52px) + 16px); }
+[id] { scroll-margin-top: calc(var(--sdn-stack-header-height, 52px) + var(--status-banner-height, 36px) + 16px); }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
 sub { font-size: 0.72em; line-height: 0; vertical-align: -0.3em; }
 
+/* Persistent fixed pre-launch status button banner (SDN amber palette, zero one-sided borders). */
+.status-banner {
+  position: fixed;
+  top: var(--sdn-stack-header-height, 52px);
+  left: 0;
+  right: 0;
+  z-index: 9990;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: var(--status-banner-height, 36px);
+  padding: 0 16px;
+  border: 0;
+  background: var(--banner-bg);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+  backdrop-filter: blur(16px) saturate(140%);
+  color: var(--text-2);
+  font: 500 13px/1 var(--font-sans);
+  cursor: pointer;
+  -webkit-user-select: none;
+  user-select: none;
+  transition: background-color .18s, color .18s;
+}
+.status-banner:hover { background: var(--banner-bg-hover); color: var(--text); }
+.status-banner:focus-visible { outline-offset: -2px; border-radius: 0; }
+.status-banner-inner { display: inline-flex; align-items: center; gap: 9px; max-width: 100%; white-space: nowrap; }
+.status-dot { width: 7px; height: 7px; flex: none; border-radius: 50%; background: var(--accent); }
+.status-text-short { display: none; }
+.status-cta {
+  flex: none;
+  padding: 3px 10px;
+  border: 1px solid var(--banner-pill-border);
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: 0.01em;
+}
+@media (max-width: 560px) {
+  .status-text-full { display: none; }
+  .status-text-short { display: inline; }
+}
+
 /* Layout */
-main { position: relative; padding-top: var(--sdn-stack-header-height, 52px); }
+main { position: relative; padding-top: calc(var(--sdn-stack-header-height, 52px) + var(--status-banner-height, 36px)); }
 .wrap { max-width: var(--max); margin: 0 auto; padding: 0 20px; }
 section.block { padding: 72px 0; }
 .head { text-align: center; max-width: 760px; margin: 0 auto 32px; display: grid; gap: 12px; }
@@ -98,11 +134,43 @@ h1 { font-size: clamp(36px, 6vw, 64px); line-height: 1.04; letter-spacing: -0.03
 h2 { font-size: clamp(28px, 4vw, 40px); line-height: 1.15; letter-spacing: -0.02em; font-weight: 700; text-wrap: balance; }
 h3 { font-size: 19px; line-height: 1.3; font-weight: 600; }
 .lede { font-size: clamp(17px, 2vw, 21px); color: var(--text-2); max-width: 680px; margin: 0 auto; }
-.hero { display: grid; gap: 18px; justify-items: center; text-align: center; padding-top: 24px; padding-bottom: 24px; }
-.hero .lede { max-width: 980px; font-size: clamp(17px, 1.5vw, 19px); text-wrap: balance; }
-/* The reel takes what the title leaves of the first screen, up to 980px wide, and keeps
-   the headline of the notice below it in view above the stack footer. */
-.hero .reel-frame { width: min(100%, 980px, max(560px, calc((100svh - 396px) * 16 / 9))); max-width: 100%; margin-top: 6px; }
+.hero {
+  height: calc(100svh - var(--sdn-stack-header-height, 52px) - var(--status-banner-height, 36px) - var(--sdn-stack-footer-height, 40px));
+  height: calc(100dvh - var(--sdn-stack-header-height, 52px) - var(--status-banner-height, 36px) - var(--sdn-stack-footer-height, 40px));
+  min-height: 420px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(8px, 1.5dvh, 16px);
+  text-align: center;
+  padding: clamp(12px, 2dvh, 24px) 20px clamp(14px, 2.2dvh, 26px);
+}
+.hero > * { flex: 0 0 auto; }
+.hero h1 { font-size: clamp(32px, 5vw, 56px); line-height: 1.05; }
+.hero .lede { max-width: 640px; font-size: clamp(15.5px, 1.5vw, 19px); text-wrap: balance; }
+/* The reel container takes the remaining height of the first viewport (capped at the 16:9
+   height of its natural width) so the entire first section fits on load across desktop and mobile. */
+.hero-reel {
+  flex: 1 1 0;
+  min-height: 0;
+  width: 100%;
+  max-height: calc(min(100vw - 40px, 980px) * 9 / 16 + 2px);
+  display: grid;
+  place-items: center;
+  container-type: size;
+}
+.hero .reel-frame {
+  width: min(100cqw, 980px, calc((100cqh - 2px) * 16 / 9));
+  max-width: 100%;
+  margin: 0;
+}
+@media (max-width: 520px) {
+  .hero { gap: 10px; padding: 14px 16px 16px; }
+  .hero-reel { max-height: calc(min(100vw - 32px, 980px) * 9 / 16 + 2px); }
+  .hero .actions { gap: 8px; }
+  .hero .btn { padding: 10px 16px; font-size: 14px; }
+}
 
 /* Reading column */
 .prose { max-width: 760px; margin: 0 auto; }
@@ -136,36 +204,58 @@ h3 { font-size: 19px; line-height: 1.3; font-weight: 600; }
 .sdn-header-cta:hover { filter: brightness(1.08); }
 @media (max-width: 520px) { .sdn-header-cta { padding: 6px 11px; font-size: 12px; } }
 
-/* The pre-issuance notice. Red is used for danger only and always beside an icon or a word:
-   here it tints the icon, the hairline and one corner, and the words carry the message. */
-.notice { max-width: 980px; margin: 0 auto; padding: 22px 24px; border: 1px solid var(--notice-border); border-radius: 18px; background: var(--notice-bg); box-shadow: var(--notice-shadow); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); text-align: left; }
-.notice-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 20px; }
-.notice-title { display: flex; align-items: center; gap: 14px; min-width: 0; }
-.notice-icon { flex: none; display: grid; place-items: center; width: 38px; height: 38px; border: 1px solid var(--notice-icon-border); border-radius: 50%; background: var(--notice-icon-bg); color: var(--alert); }
-.notice-icon svg { display: block; width: 20px; height: 20px; }
-.notice-eyebrow { font: 600 11px/1.4 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--notice-label); }
-.notice h2 { margin-top: 2px; font-size: clamp(20px, 2.4vw, 24px); line-height: 1.2; letter-spacing: -0.015em; }
-.notice-link { flex: none; padding: 8px 15px; border: 1px solid var(--border-strong); border-radius: 999px; font-size: 13.5px; font-weight: 600; line-height: 1.35; color: var(--text); text-decoration: none; transition: background .18s, transform .18s; }
-.notice-link:hover { background: var(--wash); transform: translateY(-1px); }
-.notice-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-top: 18px; }
-.notice-grid > div { padding: 13px 15px 14px; border: 1px solid var(--notice-cell-border); border-radius: var(--radius-sm); background: var(--notice-cell); }
-.notice-grid dt { font: 500 11px/1.4 var(--font-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--notice-label); }
-.notice-grid dd { margin-top: 5px; font-size: 15px; font-weight: 600; line-height: 1.35; color: var(--text); text-wrap: balance; }
-/* A value breaks between its two halves first, and inside a half only when a cell is narrow. */
-.notice-grid dd span { display: inline-block; }
-.notice-foot { margin-top: 16px; font-size: 13.5px; line-height: 1.55; color: var(--text-2); }
-/* Positioned, so the shadow of the notice stays behind the buttons. */
-.notice + .actions { position: relative; margin-top: 26px; }
-@media (prefers-reduced-motion: reduce) { .notice-link { transition: none; } .notice-link:hover { transform: none; } }
-@media (max-width: 760px) { .notice-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 620px) {
-  .notice { padding: 18px 16px; }
-  .notice-link { margin-left: 52px; }
-  .notice-grid { gap: 8px; }
-  .notice-grid > div { padding: 11px 12px 12px; }
-  .notice-grid dd { font-size: 14.5px; }
+/* Calm pre-launch status modal (native <dialog>, SDN Style Guide surface and amber accent). */
+.status-modal {
+  margin: auto;
+  padding: 0;
+  width: min(560px, calc(100vw - 32px));
+  max-height: calc(100dvh - 48px);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  background: var(--panel-solid);
+  color: var(--text);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.55);
+  overflow: auto;
 }
-@media (max-width: 359px) { .notice-link { margin-left: 0; } .notice-grid { grid-template-columns: minmax(0, 1fr); } }
+.status-modal::backdrop {
+  background: rgba(0, 0, 0, 0.68);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+:root[data-theme="light"] .status-modal { box-shadow: 0 20px 56px rgba(0, 0, 0, 0.16); }
+:root[data-theme="light"] .status-modal::backdrop { background: rgba(0, 0, 0, 0.36); }
+.status-modal-panel { padding: 26px 28px 24px; text-align: left; }
+.status-modal-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
+.status-modal-head h2 { margin-top: 6px; font-size: clamp(20px, 2.5vw, 24px); line-height: 1.2; letter-spacing: -0.015em; }
+.status-modal-close {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  background: var(--row);
+  color: var(--text-2);
+  cursor: pointer;
+  transition: background .15s, color .15s, border-color .15s;
+}
+.status-modal-close:hover { background: var(--wash); border-color: var(--border-strong); color: var(--text); }
+.status-modal-close svg { width: 16px; height: 16px; }
+.status-modal-body { margin-top: 14px; font-size: 15px; line-height: 1.6; color: var(--text-2); }
+.status-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 18px; }
+.status-grid > div { padding: 12px 14px; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--row); }
+.status-grid dt { font: 500 11px/1.35 var(--font-mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+.status-grid dd { margin-top: 5px; font-size: 14.5px; font-weight: 600; line-height: 1.35; color: var(--text); }
+.status-modal-note { margin-top: 16px; font-size: 13.5px; line-height: 1.55; color: var(--muted); }
+.status-modal-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 10px; margin-top: 22px; }
+.status-modal-actions .btn { padding: 10px 18px; font-size: 14px; cursor: pointer; }
+@media (max-width: 520px) {
+  .status-modal-panel { padding: 20px 18px 18px; }
+  .status-grid { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .status-modal-actions { justify-content: stretch; }
+  .status-modal-actions .btn { flex: 1 1 auto; justify-content: center; }
+}
 
 /* Cards */
 .grid { display: grid; gap: 16px; }
