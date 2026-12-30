@@ -1,0 +1,989 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <link rel="stylesheet" href="assets/sdn-chrome/sdn-chrome.css">
+  <script src="assets/sdn-chrome/sdn-chrome.js"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A conceptual request for comments: how active Space Data Network nodes could share trading fees on Bitcoin, Ethereum, Solana and Sui. No $SDN token exists.">
+  <meta name="theme-color" content="#000000">
+  <title>SDN Incentives &middot; Request for comments &middot; Space Data Network</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none'><defs><linearGradient id='t' gradientUnits='userSpaceOnUse' x1='16' y1='29' x2='16' y2='3'><stop offset='0' stop-color='%23f5a524' stop-opacity='0'/><stop offset='.55' stop-color='%23f5a524' stop-opacity='.55'/><stop offset='1' stop-color='%23f5a524'/></linearGradient></defs><circle cx='16' cy='16' r='13' stroke='%23f5f5f7' stroke-width='1.6' opacity='.3'/><path d='M16 29A13 13 0 0 1 16 3' stroke='url(%23t)' stroke-width='2.2' stroke-linecap='round'/><path d='M16 10.2L10.4 20.1H21.6Z' stroke='%23f5f5f7' stroke-width='1.6' stroke-linejoin='round'/><circle cx='16' cy='10.2' r='2.6' fill='%23f5f5f7'/><circle cx='10.4' cy='20.1' r='2.6' fill='%23f5f5f7'/><circle cx='21.6' cy='20.1' r='2.6' fill='%23f5f5f7'/><circle cx='16' cy='3' r='2.5' fill='%23f5a524'/></svg>">
+  <script defer src="/sdn-incentives/assets/vendor/sdn-stack-nav/1.4.0/sdn-stack-nav.86357abe5879903bf4dd2df646c8da75ea0145cbadd7e94f435ddc093069dfa4.js" integrity="sha384-S5weNtA5seUU5U8ePpteOOBzXFM+s27yMuOycXJUS2+yZQgX3igyXorxkFf5gr5h" crossorigin="anonymous" data-nav-style-url="/sdn-incentives/assets/vendor/sdn-stack-nav/1.4.0/sdn-stack-nav.36a36359ce18322185e9ff179f88175bab67d5ad84a14d9c08a54f2ff27267e7.css" data-nav-style-integrity="sha384-c4M8Fg+kYaeOYYtJVr7jJsde24IhSWkWaRyAOHEZU9jozhRck089aw+mnHwxymds"></script>
+  <link rel="stylesheet" href="site.css">
+  <style>
+    :root { --sdn-stack-footer-height: 40px; --sdn-stack-header-height: 52px; }
+  </style>
+</head>
+<body>
+  <sdn-stack-nav active="incentives" wallet-presenter="none"></sdn-stack-nav>
+  <header class="sdn-header">
+    <div class="sdn-header-inner">
+      <a class="sdn-header-brand" href="#top"><span>SDN Incentives</span></a>
+      <nav class="sdn-header-links" aria-label="Site">
+        <a href="#today">Today</a>
+        <a href="#economics">Economics</a>
+        <a href="#chains">Four chains</a>
+        <a href="#active">Active nodes</a>
+        <a href="#fakes">Fake nodes</a>
+        <a href="#scenarios">Scenarios</a>
+        <a href="#questions">Questions</a>
+        <a href="#stack">Stack</a>
+        <a href="https://github.com/DigitalArsenal/sdn-incentives" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+      <div class="sdn-header-actions">
+        <a class="sdn-header-cta" href="https://github.com/DigitalArsenal/sdn-incentives/issues">Discuss</a>
+        <button data-sdn-theme-toggle aria-label="Switch between light and dark theme"></button>
+        <button data-sdn-menu-toggle aria-label="Menu"></button>
+      </div>
+    </div>
+  </header>
+  <main>
+    <section class="hero wrap" id="top">
+      <p class="eyebrow">Request for comments</p>
+      <h1>Paying the nodes that do the work</h1>
+      <p class="lede">A proposal for sharing trading fees with active Space Data Network nodes on Bitcoin, Ethereum, Solana and Sui. It is an idea on paper, published so that people can find what is wrong with it.</p>
+    </section>
+
+    <section class="wrap" id="notice" aria-labelledby="notice-title">
+      <div class="warning" role="note">
+        <div class="warning-head">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 3L22 20.5H2Z"/><path d="M12 10v5M12 17.8v.2"/></svg>
+          <div><span class="tag-alert">Warning</span><h2 id="notice-title">There Is No $SDN Token</h2></div>
+        </div>
+        <ul>
+          <li><b>No $SDN token exists today,</b> on any chain.</li>
+          <li><b>No contract has been deployed</b> for anything described on this page.</li>
+          <li><b>There is no sale, presale or airdrop,</b> and no list to join.</li>
+          <li><b>Any token claiming to be $SDN today is fraudulent.</b> Do not buy it, and do not connect a wallet to claim it.</li>
+          <li><b>No contract or protocol code is published here.</b> This is a conceptual request for comments (RFC), open for public review in <a href="https://github.com/DigitalArsenal/sdn-incentives/issues">GitHub Issues</a>.</li>
+        </ul>
+        <p>Nothing here is an offer, a solicitation or investment advice. Every amount and percentage is an example to argue about.</p>
+      </div>
+      <div class="actions" style="margin-top:28px">
+        <a class="btn btn-primary" href="https://github.com/DigitalArsenal/sdn-incentives/issues/new/choose">Challenge the design</a>
+        <a class="btn" href="#today">Read the proposal</a>
+      </div>
+    </section>
+
+    <section class="block" id="today">
+      <div class="wrap">
+        <div class="head">
+          <p class="eyebrow">1 &middot; Where things stand</p>
+          <h2>What Exists Today, And What Is Only Proposed</h2>
+          <p class="lede">The proposal builds on parts that already run in Space Data Network (SDN) node software. The incentives themselves do not exist.</p>
+        </div>
+
+        <h3 class="table-title">In the software today</h3>
+        <div class="table-wrap" tabindex="0" role="region" aria-label="Building blocks in the software today">
+          <table class="w-l">
+            <thead><tr><th scope="col">Building block</th><th scope="col">What it does now</th><th scope="col">What it does not do yet</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Wallet proofs<br><a href="https://github.com/DigitalArsenal/spacedatastandards.org/tree/main/schema/EPM">$EPM</a> <code>CHAIN_PROOFS</code></th><td>A node&rsquo;s digitally signed profile can carry proof that its blockchain addresses come from the same wallet as its identity key. The standard defines the proof for Bitcoin, Ethereum and Ed25519 keys, the type Solana uses.</td><td>Sui also uses Ed25519 keys, but the standard does not name it yet.</td></tr>
+              <tr><th scope="row">Bond readings<br><a href="https://github.com/DigitalArsenal/spacedatastandards.org/tree/main/schema/WHA">$WHA</a></th><td>A WebAssembly module inside the node reads the balances at its Bitcoin, Ethereum and Solana addresses, values them, and publishes the result as a wallet holdings attestation. It repeats every 15 minutes.</td><td>It does not read Sui. It reports how much is held, not for how long.</td></tr>
+              <tr><th scope="row">Storefront payments<br><a href="https://github.com/DigitalArsenal/spacedatastandards.org/tree/main/schema/STF">$STF</a>, <a href="https://github.com/DigitalArsenal/spacedatastandards.org/tree/main/schema/PUR">$PUR</a></th><td>A provider lists a product and is paid at its own address. Once the operator connects the node to a chain, it checks payments on Bitcoin, Ethereum or Solana, including token transfers on the last two, before it grants access. Nobody holds the money in between. Card payments go through the provider&rsquo;s own Stripe account.</td><td>No Sui payments. No card-to-stablecoin on-ramp.</td></tr>
+              <tr><th scope="row">Dataset fingerprints<br><a href="https://github.com/DigitalArsenal/spacedatastandards.org/tree/main/schema/PNM">$PNM</a>, <a href="https://github.com/DigitalArsenal/spacedatastandards.org/tree/main/schema/DPM">$DPM</a></th><td>Each dataset is announced with a digitally signed notice that points to a manifest. The manifest holds Merkle roots: short fingerprints that let anyone check one record against the whole set.</td><td>Nothing uses these roots to test whether a node really stores the data.</td></tr>
+              <tr><th scope="row">Peer records<br><a href="https://github.com/DigitalArsenal/spacedatastandards.org/tree/main/schema/PRR">$PRR</a></th><td>Each node keeps its own notes on every peer: when it was last seen, how often it connected, and how much data moved.</td><td>These are private notes. A storefront listing can carry an uptime figure, but the network has no agreed way to measure one.</td></tr>
+              <tr><th scope="row">Persistent Adversarial Security<br><a href="https://spacedatanetwork.org/whitepapers/adversarial-security.html">Whitepaper</a></th><td>Explains why coins left untouched at a key&rsquo;s own addresses are evidence that the key has not been stolen: a thief would take them.</td><td>It covers trust in keys. It does not propose payments.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 class="table-title">Proposed here, and not built</h3>
+        <div class="table-wrap" tabindex="0" role="region" aria-label="Proposals that are not built">
+          <table class="w-m">
+            <thead><tr><th scope="col">Proposal</th><th scope="col">Status</th><th scope="col">Where to read about it</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">$SDN token and base hosting subsidy</th><td>Not issued. Not scheduled.</td><td><a href="#economics">Section 2</a></td></tr>
+              <tr><th scope="row">SDN Launchpad and its trading-fee split</th><td>Concept only.</td><td><a href="#economics">Section 2</a></td></tr>
+              <tr><th scope="row">Fee pools on four chains</th><td>Concept only. No contract exists on any chain.</td><td><a href="#chains">Section 3</a></td></tr>
+              <tr><th scope="row">Shared uptime measurement and epoch snapshots</th><td>Concept only.</td><td><a href="#active">Section 4</a></td></tr>
+              <tr><th scope="row">Two-bucket payouts to active nodes</th><td>Concept only. A second option is open for debate.</td><td><a href="#fakes">Section 5</a></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="discuss"><a href="https://github.com/DigitalArsenal/sdn-incentives/issues/new?template=05-general-feedback.md">Discuss or challenge this section on GitHub Issues &rarr;</a></p>
+      </div>
+    </section>
+
+    <section class="block" id="economics">
+      <div class="wrap">
+        <div class="head">
+          <p class="eyebrow">2 &middot; Economics</p>
+          <h2>The Four-Layer Economic Stack</h2>
+          <p class="lede">Four separate sources of value, each with its own job. The first works without any of the others.</p>
+        </div>
+        <figure class="diagram">
+<svg class="wide" viewBox="0 0 1080 616" role="img" aria-labelledby="d1-wide-t d1-wide-d">
+<title id="d1-wide-t">The four-layer economic stack</title>
+<desc id="d1-wide-d">Four stacked layers and what each gives an active node. Layer 1, direct storefront payments: the buyer pays the provider’s own address in full. Layer 2, a possible future base hosting subsidy, not issued. Layer 3, the proposed Launchpad: a 1.00 percent trading fee split 0.50 percent to active nodes, 0.35 percent to the token’s creator and 0.15 percent to a locked liquidity reserve, with zero to passive holders. Layer 4, Adversarial Security bonds: the network only reads the node’s own balance.</desc>
+<rect class="amber" x="784" y="28" width="268" height="560" rx="16"/>
+<text class="t" x="918" y="60" font-size="16" text-anchor="middle">What an active node gets</text>
+<rect class="panel" x="28" y="28" width="676" height="112" rx="14"/>
+<circle class="fill-amber" cx="58" cy="60" r="14"/>
+<text class="k" x="58" y="65" font-size="14" text-anchor="middle">1</text>
+<text class="t" x="84" y="66" font-size="18">Direct storefront payments</text>
+<rect class="amber" x="467" y="48" width="219" height="24" rx="12"/>
+<text class="t" x="576.5" y="64.3" font-size="12" text-anchor="middle">In software today: BTC, ETH, SOL</text>
+<text x="84" y="96" font-size="14.5">Buyers pay the provider’s own address. Nobody holds the money in between.</text>
+<path class="line-amber" d="M704 98L769 98"/>
+<path class="fill-amber" d="M778 98L769 102.6L769 93.4Z"/>
+<text class="a" x="804" y="92" font-size="16.5">Full sale price</text>
+<text x="804" y="114" font-size="13">Paid by the buyer, straight to the node</text>
+<text x="804" y="131.7" font-size="13">that sells.</text>
+<rect class="panel" x="28" y="154" width="676" height="112" rx="14"/>
+<circle class="fill-amber" cx="58" cy="186" r="14"/>
+<text class="k" x="58" y="191" font-size="14" text-anchor="middle">2</text>
+<text class="t" x="84" y="192" font-size="18">Base hosting subsidy</text>
+<rect class="dash" x="576" y="174" width="110" height="24" rx="12"/>
+<text class="t" x="631.0" y="190.3" font-size="12" text-anchor="middle">No token exists</text>
+<text x="84" y="222" font-size="14.5">A future $SDN token could pay a fixed amount for hosting. It is never tied to trading</text>
+<text x="84" y="241.7" font-size="14.5">volume.</text>
+<path class="line dotted" d="M704 210L769 210"/>
+<path class="head-line" d="M778 210L769 214.6L769 205.4Z"/>
+<text class="a" x="804" y="204.0" font-size="16.5">Fixed base payment</text>
+<text x="804" y="226.0" font-size="13">Only if a token is ever issued.</text>
+<rect class="panel" x="28" y="280" width="676" height="186" rx="14"/>
+<circle class="fill-amber" cx="58" cy="312" r="14"/>
+<text class="k" x="58" y="317" font-size="14" text-anchor="middle">3</text>
+<text class="t" x="84" y="318" font-size="18">SDN Launchpad</text>
+<rect class="dash" x="615" y="300" width="71" height="24" rx="12"/>
+<text class="t" x="650.5" y="316.3" font-size="12" text-anchor="middle">Proposal</text>
+<text x="84" y="348" font-size="14.5">User, mission and sensor co-op tokens start on a bonding curve, then move to a</text>
+<text x="84" y="367.7" font-size="14.5">permanently locked pool.</text>
+<path class="line-amber" d="M704 373L769 373"/>
+<path class="fill-amber" d="M778 373L769 377.6L769 368.4Z"/>
+<text class="a" x="804" y="367.0" font-size="16.5">0.50% of each trade</text>
+<text x="804" y="389.0" font-size="13">Shared by the nodes active in that</text>
+<text x="804" y="406.7" font-size="13">epoch.</text>
+<rect class="panel" x="28" y="480" width="676" height="108" rx="14"/>
+<circle class="fill-amber" cx="58" cy="512" r="14"/>
+<text class="k" x="58" y="517" font-size="14" text-anchor="middle">4</text>
+<text class="t" x="84" y="518" font-size="18">Adversarial Security bonds</text>
+<rect class="amber" x="449" y="500" width="237" height="24" rx="12"/>
+<text class="t" x="567.5" y="516.3" font-size="12" text-anchor="middle">Balances read today: BTC, ETH, SOL</text>
+<text x="84" y="548" font-size="14.5">A node’s own coins, left in its own wallet, show its key is safe and set its bond weight.</text>
+<path class="line dotted" d="M784 534L719 534"/>
+<path class="head-line" d="M710 534L719 529.4L719 538.6Z"/>
+<text class="t" x="804" y="528.0" font-size="16.5">Nothing is paid in</text>
+<text x="804" y="550.0" font-size="13">The network only reads the balance.</text>
+<text x="804" y="567.7" font-size="13">No lockup.</text>
+<rect class="fill-amber" x="84" y="388" width="294" height="12" rx="3"/>
+<rect class="fill-cyan" x="382.0" y="388" width="205" height="12" rx="3"/>
+<rect class="fill-gray" x="590.6" y="388" width="85" height="12" rx="3"/>
+<text class="a" x="84" y="420" font-size="13">0.50% active nodes</text>
+<text class="c" x="382.0" y="420" font-size="13">0.35% token’s creator</text>
+<text class="t" x="590.5999999999999" y="420" font-size="13">0.15% locked</text>
+<text class="t" x="84" y="441" font-size="13">0% to people who only hold tokens</text>
+</svg>
+<svg class="narrow" viewBox="0 0 360 886" role="img" aria-labelledby="d1-narrow-t d1-narrow-d">
+<title id="d1-narrow-t">The four-layer economic stack</title>
+<desc id="d1-narrow-d">Four stacked layers and what each gives an active node. Layer 1, direct storefront payments: the buyer pays the provider’s own address in full. Layer 2, a possible future base hosting subsidy, not issued. Layer 3, the proposed Launchpad: a 1.00 percent trading fee split 0.50 percent to active nodes, 0.35 percent to the token’s creator and 0.15 percent to a locked liquidity reserve, with zero to passive holders. Layer 4, Adversarial Security bonds: the network only reads the node’s own balance.</desc>
+<rect class="panel" x="12" y="16" width="336" height="186" rx="14"/>
+<circle class="fill-amber" cx="38" cy="46" r="13"/>
+<text class="k" x="38" y="51" font-size="14" text-anchor="middle">1</text>
+<text class="t" x="60" y="51" font-size="16">Direct storefront payments</text>
+<rect class="amber" x="28" y="68" width="210" height="24" rx="12"/>
+<text class="t" x="133.0" y="84.3" font-size="11.5" text-anchor="middle">In software today: BTC, ETH, SOL</text>
+<text x="28" y="114" font-size="13.5">Buyers pay the provider’s own address. Nobody</text>
+<text x="28" y="132.4" font-size="13.5">holds the money in between.</text>
+<text class="a" x="28" y="164.8" font-size="14">Node gets: full sale price</text>
+<text x="28" y="183.8" font-size="12.5">Paid by the buyer, straight to the node that sells.</text>
+<rect class="panel" x="12" y="214" width="336" height="186" rx="14"/>
+<circle class="fill-amber" cx="38" cy="244" r="13"/>
+<text class="k" x="38" y="249" font-size="14" text-anchor="middle">2</text>
+<text class="t" x="60" y="249" font-size="16">Base hosting subsidy</text>
+<rect class="dash" x="28" y="266" width="106" height="24" rx="12"/>
+<text class="t" x="81.0" y="282.3" font-size="11.5" text-anchor="middle">No token exists</text>
+<text x="28" y="312" font-size="13.5">A future $SDN token could pay a fixed amount for</text>
+<text x="28" y="330.4" font-size="13.5">hosting. It is never tied to trading volume.</text>
+<text class="a" x="28" y="362.8" font-size="14">Node gets: fixed base payment</text>
+<text x="28" y="381.8" font-size="12.5">Only if a token is ever issued.</text>
+<rect class="panel" x="12" y="412" width="336" height="266" rx="14"/>
+<circle class="fill-amber" cx="38" cy="442" r="13"/>
+<text class="k" x="38" y="447" font-size="14" text-anchor="middle">3</text>
+<text class="t" x="60" y="447" font-size="16">SDN Launchpad</text>
+<rect class="dash" x="28" y="464" width="69" height="24" rx="12"/>
+<text class="t" x="62.5" y="480.3" font-size="11.5" text-anchor="middle">Proposal</text>
+<text x="28" y="510" font-size="13.5">User, mission and sensor co-op tokens start on a</text>
+<text x="28" y="528.4" font-size="13.5">bonding curve, then move to a permanently</text>
+<text x="28" y="546.8" font-size="13.5">locked pool.</text>
+<rect class="fill-amber" x="28" y="565.2" width="149" height="11" rx="3"/>
+<rect class="fill-cyan" x="180.0" y="565.2" width="103" height="11" rx="3"/>
+<rect class="fill-gray" x="286.4" y="565.2" width="43" height="11" rx="3"/>
+<text class="a" x="28" y="593.2" font-size="12">0.50% nodes</text>
+<text class="c" x="155.68" y="593.2" font-size="12">0.35% creator</text>
+<text class="t" x="332" y="593.2" font-size="12" text-anchor="end">0.15% locked</text>
+<text class="t" x="28" y="612.2" font-size="12">0% to people who only hold tokens</text>
+<text class="a" x="28" y="639.2" font-size="14">Node gets: 0.50% of each trade</text>
+<text x="28" y="658.2" font-size="12.5">Shared by the nodes active in that epoch.</text>
+<rect class="panel" x="12" y="690" width="336" height="186" rx="14"/>
+<circle class="fill-amber" cx="38" cy="720" r="13"/>
+<text class="k" x="38" y="725" font-size="14" text-anchor="middle">4</text>
+<text class="t" x="60" y="725" font-size="16">Adversarial Security bonds</text>
+<rect class="amber" x="28" y="742" width="228" height="24" rx="12"/>
+<text class="t" x="142.0" y="758.3" font-size="11.5" text-anchor="middle">Balances read today: BTC, ETH, SOL</text>
+<text x="28" y="788" font-size="13.5">A node’s own coins, left in its own wallet, show</text>
+<text x="28" y="806.4" font-size="13.5">its key is safe and set its bond weight.</text>
+<text class="t" x="28" y="838.8" font-size="14">Nothing is paid in</text>
+<text x="28" y="857.8" font-size="12.5">The network only reads the balance. No lockup.</text>
+</svg>
+          <figcaption>The four layers, and what each one gives an active node. Percentages are examples.</figcaption>
+        </figure>
+
+        <div class="prose">
+          <h3>Layer 1: direct storefront payments</h3>
+          <p>A node that sells data, software or a service should be paid by its customer. The buyer sends bitcoin, ether, SOL, SUI or a stablecoin straight to an address that the provider&rsquo;s own wallet controls. SDN never holds the money and takes no cut.</p>
+          <p>Buyers without cryptocurrency could pay by card through a Stripe stablecoin on-ramp, which buys a stablecoin and delivers it to the provider&rsquo;s address. Stripe&rsquo;s published list of destination networks does not include Sui, so card buyers would settle on another chain.&#8288;<sup><a href="#s1">[1]</a></sup></p>
+
+          <h3>Layer 2: a base subsidy for hosting</h3>
+          <p>Early on, a new node may have no customers and the network few trades. A future $SDN token could pay a small, fixed amount for keeping a node online. That token does not exist, and this page does not schedule one.</p>
+          <p>One rule would be permanent: <b>the subsidy must never depend on trading volume.</b> If it did, people could earn it by trading with themselves.</p>
+
+          <h3>Layer 3: the SDN Launchpad</h3>
+          <p>The Launchpad would let a user, a space mission or a sensor co-op issue its own token to raise money: a group of telescope owners, for example, or a team funding a small satellite.</p>
+          <ol>
+            <li><b>Start on a bonding curve.</b> A fixed formula sets the price, which rises as people buy and falls as they sell.</li>
+            <li><b>Graduate to an open pool.</b> At a set threshold, the money raised and the remaining tokens move into a trading pool.</li>
+            <li><b>Lock the liquidity for good.</b> The pool&rsquo;s own rules refuse every withdrawal of that liquidity, including by the token&rsquo;s creator.</li>
+            <li><b>Charge a fee on each trade.</b> It is taken in the quote asset, meaning the coin people pay with, such as SOL or a stablecoin. Nodes are never paid in a token they would have to sell.</li>
+          </ol>
+          <p>In this example the fee is 1.00% of each trade: <b>0.50%</b> to active SDN nodes, <b>0.35%</b> to the token&rsquo;s creator and <b>0.15%</b> to the locked liquidity reserve. <b>Holding a token pays 0%.</b> Money goes to people who run something or build something.</p>
+
+          <h3>Why trading with yourself loses money</h3>
+          <p>Paying out trading fees invites wash trading, where someone trades with themselves to collect them. The split is meant to make that a loss every time. Write the nodes&rsquo; part of the fee as &alpha; and the creator&rsquo;s part as &beta;. In the example, &alpha; is 0.50 and &beta; is 0.35.</p>
+          <p class="eq"><span>Result = &minus;<i>f</i> &times; <i>V</i> &times; (1 &minus; <i>s</i>&alpha; &minus; <i>c</i>&beta;)</span> <span>&minus; network fees</span></p>
+          <p class="where"><i>f</i> is the total fee (1.00%), <i>V</i> the amount traded, <i>s</i> the attacker&rsquo;s share of all node payouts (0 to 1), and <i>c</i> is 1 if the attacker also created the token, otherwise 0.</p>
+          <p>The best case for an attacker is owning every node and the token: <i>s</i> = 1 and <i>c</i> = 1. They still lose <i>f</i> &times; <i>V</i> &times; (1 &minus; &alpha; &minus; &beta;), which is 0.15% of everything they trade, plus network fees. <b>So long as &alpha; + &beta; is less than 1, the result is negative.</b> <a href="#scenarios">Section 6</a> has the numbers.</p>
+          <p>The proof covers fees alone, and it rests on three conditions that reviewers should attack:</p>
+          <ul>
+            <li><b>Nothing else pays for volume.</b> Any reward per trade, from any layer, would break it.</li>
+            <li><b>The reserve stays locked.</b> The reserve deepens the pool, so someone holding almost all of a token could win back part of it by selling into that pool. Even if they won back all of it, they would break even before network fees, never ahead.</li>
+            <li><b>Fake volume has no outside value.</b> A trader may accept a loss to make a token look popular. The formula cannot see that.</li>
+          </ul>
+
+          <h3>Layer 4: Adversarial Security bonds</h3>
+          <p>A bond here is not a deposit. The coins stay at the node&rsquo;s own addresses, under its own keys, and can be moved at any time. While they stay put, they show that the key is safe. They also set the node&rsquo;s weight in the bond bucket (<a href="#fakes">Section 5</a>) and in the uptime vote (<a href="#active">Section 4</a>). Move them, and the weight falls at the next reading.</p>
+        </div>
+        <p class="discuss"><a href="https://github.com/DigitalArsenal/sdn-incentives/issues/new?template=04-launchpad-economics.md">Discuss or challenge this section on GitHub Issues &rarr;</a></p>
+      </div>
+    </section>
+
+    <section class="block" id="chains">
+      <div class="wrap">
+        <div class="head">
+          <p class="eyebrow">3 &middot; Four chains</p>
+          <h2>Bitcoin, Ethereum, Solana And Sui From Day One</h2>
+          <p class="lede">One wallet, one node and one record of who was active, used by a separate fee pool on every chain.</p>
+        </div>
+        <figure class="diagram">
+<svg class="wide" viewBox="0 0 1080 618" role="img" aria-labelledby="d2-wide-t d2-wide-d">
+<title id="d2-wide-t">One snapshot, four chains, one node</title>
+<desc id="d2-wide-d">At the top, one epoch snapshot posts the same 32-byte Merkle root to four chains. Each chain has its own fee pool: a Bitcoin layer, an Ethereum pool with a swap hook, a locked Solana pool and a Sui pool. Each pool pays the node’s own address on that chain, derived from one wallet: m/44 0 for Bitcoin, m/44 60 for Ethereum, m/44 501 for Solana, m/44 784 for Sui. One active node makes four claims.</desc>
+<rect class="amber" x="28" y="28" width="1024" height="84" rx="14"/>
+<text class="t" x="540" y="62" font-size="18" text-anchor="middle">One epoch snapshot: who was active, and how much each node is owed on each chain</text>
+<text x="540" y="89" font-size="14.5" text-anchor="middle">The same 32-byte Merkle root is posted to every chain</text>
+<path class="line-amber" d="M148 112L148 145"/>
+<path class="fill-amber" d="M148 154L143.4 145L152.6 145Z"/>
+<rect class="panel" x="28" y="156" width="240" height="178" rx="14"/>
+<text class="t" x="46" y="188" font-size="18">Bitcoin</text>
+<text x="46" y="214" font-size="13.5">Root recorded on Bitcoin. Fees</text>
+<text x="46" y="232.4" font-size="13.5">are earned on a Bitcoin layer</text>
+<text x="46" y="250.8" font-size="13.5">such as Stacks, Citrea or</text>
+<text x="46" y="269.2" font-size="13.5">Rootstock.</text>
+<text class="c" x="46" y="316" font-size="13">Fee pool: BTC-backed asset</text>
+<path class="line-cyan" d="M148 334L148 367"/>
+<path class="fill-cyan" d="M148 376L143.4 367L152.6 367Z"/>
+<rect class="panel" x="28" y="378" width="240" height="66" rx="12"/>
+<text class="m" x="148.0" y="404" font-size="13" text-anchor="middle">Node’s own address</text>
+<text class="mono" x="148.0" y="428" font-size="14" text-anchor="middle">m/44'/0'/0'/0/0</text>
+<path class="line-cyan" d="M148.0 444V474"/>
+<path class="line-amber" d="M409 112L409 145"/>
+<path class="fill-amber" d="M409 154L404.4 145L413.6 145Z"/>
+<rect class="panel" x="289" y="156" width="240" height="178" rx="14"/>
+<text class="t" x="307" y="188" font-size="18">Ethereum</text>
+<text x="307" y="214" font-size="13.5">Swap hook on a Uniswap v4</text>
+<text x="307" y="232.4" font-size="13.5">pool, on Ethereum or a layer 2</text>
+<text x="307" y="250.8" font-size="13.5">network.</text>
+<text class="c" x="307" y="316" font-size="13">Fee pool: ETH or stablecoin</text>
+<path class="line-cyan" d="M409 334L409 367"/>
+<path class="fill-cyan" d="M409 376L404.4 367L413.6 367Z"/>
+<rect class="panel" x="289" y="378" width="240" height="66" rx="12"/>
+<text class="m" x="409.0" y="404" font-size="13" text-anchor="middle">Node’s own address</text>
+<text class="mono" x="409.0" y="428" font-size="14" text-anchor="middle">m/44'/60'/0'/0/0</text>
+<path class="line-cyan" d="M409.0 444V474"/>
+<path class="line-amber" d="M671 112L671 145"/>
+<path class="fill-amber" d="M671 154L666.4 145L675.6 145Z"/>
+<rect class="panel" x="551" y="156" width="240" height="178" rx="14"/>
+<text class="t" x="569" y="188" font-size="18">Solana</text>
+<text x="569" y="214" font-size="13.5">Locked pool that charges its fee</text>
+<text x="569" y="232.4" font-size="13.5">in the quote asset.</text>
+<text class="c" x="569" y="316" font-size="13">Fee pool: SOL or stablecoin</text>
+<path class="line-cyan" d="M671 334L671 367"/>
+<path class="fill-cyan" d="M671 376L666.4 367L675.6 367Z"/>
+<rect class="panel" x="551" y="378" width="240" height="66" rx="12"/>
+<text class="m" x="671.0" y="404" font-size="13" text-anchor="middle">Node’s own address</text>
+<text class="mono" x="671.0" y="428" font-size="14" text-anchor="middle">m/44'/501'/0'/0'</text>
+<path class="line-cyan" d="M671.0 444V474"/>
+<path class="line-amber" d="M932 112L932 145"/>
+<path class="fill-amber" d="M932 154L927.4 145L936.6 145Z"/>
+<rect class="panel" x="812" y="156" width="240" height="178" rx="14"/>
+<text class="t" x="830" y="188" font-size="18">Sui</text>
+<text x="830" y="214" font-size="13.5">Pool written in Move that</text>
+<text x="830" y="232.4" font-size="13.5">charges its fee in the quote</text>
+<text x="830" y="250.8" font-size="13.5">asset.</text>
+<text class="c" x="830" y="316" font-size="13">Fee pool: SUI or stablecoin</text>
+<path class="line-cyan" d="M932 334L932 367"/>
+<path class="fill-cyan" d="M932 376L927.4 367L936.6 367Z"/>
+<rect class="panel" x="812" y="378" width="240" height="66" rx="12"/>
+<text class="m" x="932.0" y="404" font-size="13" text-anchor="middle">Node’s own address</text>
+<text class="mono" x="932.0" y="428" font-size="14" text-anchor="middle">m/44'/784'/0'/0'/0'</text>
+<path class="line-cyan" d="M932.0 444V474"/>
+<path class="line-cyan" d="M148 474H932"/>
+<path class="line-cyan" d="M540 474L540 499"/>
+<path class="fill-cyan" d="M540 508L535.4 499L544.6 499Z"/>
+<rect class="amber" x="290" y="510" width="500" height="80" rx="14"/>
+<text class="t" x="540" y="543" font-size="18" text-anchor="middle">One active SDN node, one wallet</text>
+<text x="540" y="569" font-size="14.5" text-anchor="middle">Four claims, one for each chain’s fee pool</text>
+</svg>
+<svg class="narrow" viewBox="0 0 360 790" role="img" aria-labelledby="d2-narrow-t d2-narrow-d">
+<title id="d2-narrow-t">One snapshot, four chains, one node</title>
+<desc id="d2-narrow-d">At the top, one epoch snapshot posts the same 32-byte Merkle root to four chains. Each chain has its own fee pool: a Bitcoin layer, an Ethereum pool with a swap hook, a locked Solana pool and a Sui pool. Each pool pays the node’s own address on that chain, derived from one wallet: m/44 0 for Bitcoin, m/44 60 for Ethereum, m/44 501 for Solana, m/44 784 for Sui. One active node makes four claims.</desc>
+<rect class="amber" x="12" y="14" width="336" height="104" rx="14"/>
+<text class="t" x="180" y="41" font-size="15" text-anchor="middle">One epoch snapshot: who was active,</text>
+<text class="t" x="180" y="61.4" font-size="15" text-anchor="middle">and what each is owed</text>
+<text x="180" y="85" font-size="12.5" text-anchor="middle">The same 32-byte Merkle root is posted to every</text>
+<text x="180" y="102.0" font-size="12.5" text-anchor="middle">chain</text>
+<path class="line-amber" d="M180 118L180 133"/>
+<path class="fill-amber" d="M180 142L175.4 133L184.6 133Z"/>
+<rect class="panel" x="12" y="144" width="336" height="140" rx="14"/>
+<text class="t" x="28" y="172" font-size="16">Bitcoin</text>
+<text class="c" x="332" y="172" font-size="12.5" text-anchor="end">BTC-backed asset</text>
+<text x="28" y="195" font-size="13">Root recorded on Bitcoin. Fees are earned on a</text>
+<text x="28" y="212.7" font-size="13">Bitcoin layer such as Stacks, Citrea or Rootstock.</text>
+<text class="m" x="28" y="268" font-size="12.5">Pays to</text>
+<text class="mono" x="332" y="268" font-size="13" text-anchor="end">m/44'/0'/0'/0/0</text>
+<rect class="panel" x="12" y="294" width="336" height="122" rx="14"/>
+<text class="t" x="28" y="322" font-size="16">Ethereum</text>
+<text class="c" x="332" y="322" font-size="12.5" text-anchor="end">ETH or stablecoin</text>
+<text x="28" y="345" font-size="13">Swap hook on a Uniswap v4 pool, on Ethereum or</text>
+<text x="28" y="362.7" font-size="13">a layer 2 network.</text>
+<text class="m" x="28" y="400" font-size="12.5">Pays to</text>
+<text class="mono" x="332" y="400" font-size="13" text-anchor="end">m/44'/60'/0'/0/0</text>
+<rect class="panel" x="12" y="426" width="336" height="122" rx="14"/>
+<text class="t" x="28" y="454" font-size="16">Solana</text>
+<text class="c" x="332" y="454" font-size="12.5" text-anchor="end">SOL or stablecoin</text>
+<text x="28" y="477" font-size="13">Locked pool that charges its fee in the quote asset.</text>
+<text class="m" x="28" y="532" font-size="12.5">Pays to</text>
+<text class="mono" x="332" y="532" font-size="13" text-anchor="end">m/44'/501'/0'/0'</text>
+<rect class="panel" x="12" y="558" width="336" height="122" rx="14"/>
+<text class="t" x="28" y="586" font-size="16">Sui</text>
+<text class="c" x="332" y="586" font-size="12.5" text-anchor="end">SUI or stablecoin</text>
+<text x="28" y="609" font-size="13">Pool written in Move that charges its fee in the</text>
+<text x="28" y="626.7" font-size="13">quote asset.</text>
+<text class="m" x="28" y="664" font-size="12.5">Pays to</text>
+<text class="mono" x="332" y="664" font-size="13" text-anchor="end">m/44'/784'/0'/0'/0'</text>
+<path class="line-cyan" d="M180 680L180 701"/>
+<path class="fill-cyan" d="M180 710L175.4 701L184.6 701Z"/>
+<rect class="amber" x="12" y="712" width="336" height="70" rx="14"/>
+<text class="t" x="180" y="742" font-size="15" text-anchor="middle">One active SDN node, one wallet</text>
+<text x="180" y="764" font-size="12.5" text-anchor="middle">Four claims, one for each chain’s fee pool</text>
+</svg>
+          <figcaption>A snapshot is made once per epoch. Every chain checks claims against the same root, so no coins need to cross between chains.</figcaption>
+        </figure>
+
+        <h3 class="table-title">Identity and joining</h3>
+        <p class="fine">Every address below comes from one hierarchical deterministic (HD) wallet: one secret phrase, many chains.</p>
+        <div class="table-wrap" tabindex="0" role="region" aria-label="Wallet paths and joining amounts on the four chains">
+          <table class="w-l">
+            <thead><tr><th scope="col">Chain</th><th scope="col">Wallet path</th><th scope="col">Smallest unit</th><th scope="col">Smallest balance a new address can keep</th><th scope="col">In node software today</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Bitcoin</th><td class="nowrap"><code>m/44'/0'/0'/0/0</code></td><td>1 satoshi</td><td>546 satoshis, the default relay limit for this address type&#8288;<sup><a href="#s2">[2]</a></sup></td><td>Payments and bond readings</td></tr>
+              <tr><th scope="row">Ethereum</th><td class="nowrap"><code>m/44'/60'/0'/0/0</code></td><td>1 wei</td><td>1 wei</td><td>Payments and bond readings</td></tr>
+              <tr><th scope="row">Solana</th><td class="nowrap"><code>m/44'/501'/0'/0'</code></td><td>1 lamport</td><td>329,600 lamports, the network&rsquo;s minimum for an empty account, read on December 30, 2026 and being lowered in steps&#8288;<sup><a href="#s3">[3]</a></sup></td><td>Payments and bond readings</td></tr>
+              <tr><th scope="row">Sui</th><td class="nowrap"><code>m/44'/784'/0'/0'/0'</code></td><td>1 MIST</td><td>1 MIST</td><td>Wallet path only</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="prose">
+          <h3>Joining takes dust, not a deposit</h3>
+          <p>A newcomer proves control of one address on each of the four chains and keeps a tiny balance, called dust, at each. The aim is the smallest base-currency unit. Where a chain will not keep a balance that small, the floor is the smallest one it will keep, as the table shows. Nothing is locked, and nothing is paid to SDN.</p>
+          <p>An existing member can send the dust. That transfer is public, so it doubles as an introduction: this member vouches for that node. Over time these introductions form a web of trust that anyone can read from the four chains.</p>
+          <p>Dust opens the door and nothing more. It gives a newcomer the right to earn from hosting. It gives almost no weight in the uptime vote and almost nothing from the bond bucket.</p>
+
+          <h3>Growing from dust to a bond</h3>
+          <p>An operator who wants more weight leaves more of their own coins at the same addresses, on any of the four chains. Weight rises evenly with the amount, up to a cap for each node. The readings are published as $WHA records, which anyone can check against the chains.</p>
+
+          <h3>How one node earns on all four chains</h3>
+          <ol>
+            <li>The network measures each node <b>once per epoch</b>. Uptime is a fact about the node, not about a chain.</li>
+            <li>The result is one list. Each line names a node, a chain, that chain&rsquo;s payout address and the total owed there.</li>
+            <li>The list is reduced to one 32-byte Merkle root, and <b>the same root is posted to every chain</b>. <span class="nowrap">SHA-256</span>, the hash already used for SDN dataset roots, can be computed by contracts on Ethereum, Solana and Sui.</li>
+            <li>On each chain the node shows its own line for that chain and is paid from that chain&rsquo;s pool.</li>
+          </ol>
+          <p>No bridge carries the payouts. If one chain stops, claims on the other three continue. Totals are cumulative, so the claims on the stopped chain wait and are not lost.</p>
+        </div>
+
+        <h3 class="table-title">Where the fee can be charged on each chain</h3>
+        <p class="fine">Candidates, with the limits we know of. None is chosen or built.</p>
+        <div class="table-wrap" tabindex="0" role="region" aria-label="Fee routing candidates on the four chains">
+          <table class="w-l">
+            <thead><tr><th scope="col">Chain</th><th scope="col">Candidate</th><th scope="col">Checking the snapshot</th><th scope="col">Limits</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Bitcoin</th><td>The epoch root is recorded in an ordinary Bitcoin transaction. Trading and claims happen on a Bitcoin layer: Stacks (sBTC), Citrea (cBTC) or Rootstock (RBTC).</td><td>Bitcoin gives the root a public time stamp. The layer&rsquo;s contracts check claims.</td><td>Bitcoin itself has no trading pools or hooks, so <b>no fee can be collected there</b>. Each layer adds its own bridge risk: sBTC relies on 70% of a signer group, Rootstock on a federation, and Citrea on at least one honest signer.&#8288;<sup><a href="#s4">[4]</a></sup> Layers also close: Botanix, once a candidate, set a final withdrawal date of July 9, 2026.&#8288;<sup><a href="#s5">[5]</a></sup></td></tr>
+              <tr><th scope="row">Ethereum and its layer 2 networks</th><td>A Uniswap v4 pool with an <code>afterSwap</code> hook, a small contract the pool calls on every trade. Another hook refuses liquidity withdrawals.</td><td>Nodes also digitally sign the snapshot with their Ethereum-type key, because Ethereum has no built-in check for Ed25519.</td><td>The after-swap step can only charge the side of the trade the user left open.&#8288;<sup><a href="#s6">[6]</a></sup> Charging in the quote asset every time also needs a before-swap step.</td></tr>
+              <tr><th scope="row">Solana</th><td>A pool with permanently locked liquidity and an adjustable fee, charged in the quote asset.</td><td>Solana checks Ed25519 digital signatures natively, the same type SDN records use.&#8288;<sup><a href="#s7">[7]</a></sup></td><td>The Token-2022 transfer fee is a poor fit. It is charged in the token itself, on every transfer, and stays on the receiving account until collected.&#8288;<sup><a href="#s8">[8]</a></sup></td></tr>
+              <tr><th scope="row">Sui</th><td>A purpose-built pool in Move that charges the fee in the quote asset, or an existing exchange that supports fee hooks.</td><td>Sui checks Ed25519 digital signatures in contracts. Its built-in randomness (<code>sui::random</code>) could help draw the checkers.</td><td>A token under a <code>TokenPolicy</code> cannot be stored in an application, so it cannot sit in an open pool.&#8288;<sup><a href="#s9">[9]</a></sup> DeepBook sets its own fees, and its documentation shows no way to add an outside one.&#8288;<sup><a href="#s10">[10]</a></sup></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="discuss"><a href="https://github.com/DigitalArsenal/sdn-incentives/issues/new?template=03-multichain-mechanics.md">Discuss or challenge this section on GitHub Issues &rarr;</a></p>
+      </div>
+    </section>
+    <section class="block" id="active">
+      <div class="wrap">
+        <div class="head">
+          <p class="eyebrow">4 &middot; Active nodes</p>
+          <h2>How A Contract Knows Which Nodes Are Active When Trades Are Made</h2>
+          <p class="lede">At the moment of a trade it does not know, and it should not try. It records which epoch the fee belongs to. Who was active in that epoch is settled afterwards.</p>
+        </div>
+        <figure class="diagram">
+<svg class="wide" viewBox="0 0 1080 668" role="img" aria-labelledby="d3-wide-t d3-wide-d">
+<title id="d3-wide-t">How one epoch is measured, checked and paid</title>
+<desc id="d3-wide-d">Six steps in two lanes. Off chain, during the epoch: one, a random draw assigns checkers; two, nodes check each other. On chain at the same time: three, each swap adds its fee to the epoch’s pool. After the epoch closes: four, nodes agree on uptime by weighted median and build one Merkle snapshot; five, a proposer posts the root with a bond and anyone can dispute it. Once final: six, nodes claim to their own wallets. If an error is proved, only the proposer’s bond is lost.</desc>
+<rect class="panel" x="28" y="24" width="516" height="32" rx="16"/>
+<text class="t" x="286.0" y="45.5" font-size="14" text-anchor="middle">During the epoch</text>
+<rect class="panel" x="580" y="24" width="226" height="32" rx="16"/>
+<text class="t" x="693.0" y="45.5" font-size="14" text-anchor="middle">After it closes</text>
+<rect class="panel" x="842" y="24" width="210" height="32" rx="16"/>
+<text class="t" x="947.0" y="45.5" font-size="14" text-anchor="middle">Once final</text>
+<text class="a" x="28" y="88" font-size="14">SDN nodes, off chain</text>
+<text class="c" x="28" y="324" font-size="14">Contracts, on each chain</text>
+<rect class="amber" x="28" y="102" width="240" height="160" rx="14"/>
+<circle class="fill-amber" cx="54" cy="130" r="14"/>
+<text class="k" x="54" y="135" font-size="14" text-anchor="middle">1</text>
+<text class="t" x="76" y="135.5" font-size="15.5">Draw the checkers</text>
+<text x="46" y="166" font-size="13.5">A random draw tells each node,</text>
+<text x="46" y="184.4" font-size="13.5">in private, whom to check.</text>
+<text x="46" y="202.8" font-size="13.5">Nobody can choose their own.</text>
+<rect class="amber" x="304" y="102" width="240" height="160" rx="14"/>
+<circle class="fill-amber" cx="330" cy="130" r="14"/>
+<text class="k" x="330" y="135" font-size="14" text-anchor="middle">2</text>
+<text class="t" x="352" y="135.5" font-size="15.5">Check each other</text>
+<text x="322" y="166" font-size="13.5">Every active node requests real</text>
+<text x="322" y="184.4" font-size="13.5">data from its peers and digitally</text>
+<text x="322" y="202.8" font-size="13.5">signs what it saw.</text>
+<rect class="amber" x="580" y="102" width="226" height="160" rx="14"/>
+<circle class="fill-amber" cx="606" cy="130" r="14"/>
+<text class="k" x="606" y="135" font-size="14" text-anchor="middle">4</text>
+<text class="t" x="628" y="135.5" font-size="15.5">Agree who was up</text>
+<text x="598" y="166" font-size="13.5">Each node’s uptime is the</text>
+<text x="598" y="184.4" font-size="13.5">weighted median of what</text>
+<text x="598" y="202.8" font-size="13.5">others saw. Results go in one</text>
+<text x="598" y="221.2" font-size="13.5">Merkle snapshot.</text>
+<rect class="cyan" x="28" y="338" width="516" height="122" rx="14"/>
+<circle class="fill-amber" cx="54" cy="366" r="14"/>
+<text class="k" x="54" y="371" font-size="14" text-anchor="middle">3</text>
+<text class="t" x="76" y="371.5" font-size="15.5">Swaps fill the pool</text>
+<text x="46" y="402" font-size="14.5">Each trade adds its fee to the pool for the current epoch. One write,</text>
+<text x="46" y="421.7" font-size="14.5">however many nodes there are.</text>
+<rect class="cyan" x="580" y="338" width="226" height="160" rx="14"/>
+<circle class="fill-amber" cx="606" cy="366" r="14"/>
+<text class="k" x="606" y="371" font-size="14" text-anchor="middle">5</text>
+<text class="t" x="628" y="371.5" font-size="15.5">Open to dispute</text>
+<text x="598" y="402" font-size="13.5">A proposer posts the root with</text>
+<text x="598" y="420.4" font-size="13.5">a bond. Anyone can recompute</text>
+<text x="598" y="438.8" font-size="13.5">it and prove an error.</text>
+<rect class="cyan" x="842" y="338" width="210" height="160" rx="14"/>
+<circle class="fill-amber" cx="868" cy="366" r="14"/>
+<text class="k" x="868" y="371" font-size="14" text-anchor="middle">6</text>
+<text class="t" x="890" y="371.5" font-size="15.5">Nodes claim</text>
+<text x="860" y="402" font-size="13.5">Each node proves its line in</text>
+<text x="860" y="420.4" font-size="13.5">the snapshot and collects its</text>
+<text x="860" y="438.8" font-size="13.5">total owed in one claim.</text>
+<path class="line-amber" d="M268 182L293 182"/>
+<path class="fill-amber" d="M302 182L293 186.6L293 177.4Z"/>
+<path class="line-amber" d="M544 182L569 182"/>
+<path class="fill-amber" d="M578 182L569 186.6L569 177.4Z"/>
+<path class="line-amber" d="M693 262L693 327"/>
+<path class="fill-amber" d="M693 336L688.4 327L697.6 327Z"/>
+<text class="a" x="704" y="304" font-size="13">Root</text>
+<path class="line-cyan" d="M806 418L831 418"/>
+<path class="fill-cyan" d="M840 418L831 422.6L831 413.4Z"/>
+<path class="line-cyan dotted" d="M286 460V568H947V508"/>
+<path class="line-cyan" d="M947 520L947 509"/>
+<path class="fill-cyan" d="M947 500L951.6 509L942.4 509Z"/>
+<text class="c" x="306" y="556" font-size="13">The epoch’s fees wait here until the snapshot is final</text>
+<rect class="panel" x="842" y="102" width="210" height="160" rx="14"/>
+<text class="t" x="860" y="135.5" font-size="15.5">Node’s own wallet</text>
+<text x="860" y="166" font-size="13.5">Paid in what traders paid</text>
+<text x="860" y="184.4" font-size="13.5">with, such as SOL or a</text>
+<text x="860" y="202.8" font-size="13.5">stablecoin.</text>
+<path class="line-cyan" d="M947 338L947 273"/>
+<path class="fill-cyan" d="M947 264L951.6 273L942.4 273Z"/>
+<rect class="red" x="28" y="592" width="1024" height="52" rx="12"/>
+<g transform="translate(48 608) scale(1.0)"><path class="line-red" d="M10 2L19 18H1ZM10 8v4.5M10 15.4v.2"/></g>
+<text class="r" x="82" y="623.5" font-size="14.5">If an error is proved, the proposer loses its bond and the epoch is counted again. No other node’s coins are ever at risk.</text>
+</svg>
+<svg class="narrow" viewBox="0 0 360 892" role="img" aria-labelledby="d3-narrow-t d3-narrow-d">
+<title id="d3-narrow-t">How one epoch is measured, checked and paid</title>
+<desc id="d3-narrow-d">Six steps in two lanes. Off chain, during the epoch: one, a random draw assigns checkers; two, nodes check each other. On chain at the same time: three, each swap adds its fee to the epoch’s pool. After the epoch closes: four, nodes agree on uptime by weighted median and build one Merkle snapshot; five, a proposer posts the root with a bond and anyone can dispute it. Once final: six, nodes claim to their own wallets. If an error is proved, only the proposer’s bond is lost.</desc>
+<rect class="panel" x="12" y="14" width="336" height="28" rx="14"/>
+<text class="t" x="180" y="33" font-size="13" text-anchor="middle">During the epoch</text>
+<rect class="amber" x="12" y="52" width="336" height="90" rx="14"/>
+<circle class="fill-amber" cx="36" cy="79" r="13"/>
+<text class="k" x="36" y="84" font-size="14" text-anchor="middle">1</text>
+<text class="t" x="58" y="84" font-size="15">Draw the checkers</text>
+<text class="a" x="332" y="84" font-size="12" text-anchor="end">Off chain</text>
+<text x="28" y="110" font-size="13">A random draw tells each node, in private, whom</text>
+<text x="28" y="127.7" font-size="13">to check. Nobody can choose their own.</text>
+<path class="line" d="M180 142L180 151"/>
+<path class="head-line" d="M180 160L175.4 151L184.6 151Z"/>
+<rect class="amber" x="12" y="162" width="336" height="90" rx="14"/>
+<circle class="fill-amber" cx="36" cy="189" r="13"/>
+<text class="k" x="36" y="194" font-size="14" text-anchor="middle">2</text>
+<text class="t" x="58" y="194" font-size="15">Check each other</text>
+<text class="a" x="332" y="194" font-size="12" text-anchor="end">Off chain</text>
+<text x="28" y="220" font-size="13">Every active node requests real data from its peers</text>
+<text x="28" y="237.7" font-size="13">and digitally signs what it saw.</text>
+<path class="line" d="M180 252L180 261"/>
+<path class="head-line" d="M180 270L175.4 261L184.6 261Z"/>
+<rect class="cyan" x="12" y="272" width="336" height="90" rx="14"/>
+<circle class="fill-amber" cx="36" cy="299" r="13"/>
+<text class="k" x="36" y="304" font-size="14" text-anchor="middle">3</text>
+<text class="t" x="58" y="304" font-size="15">Swaps fill the pool</text>
+<text class="c" x="332" y="304" font-size="12" text-anchor="end">On chain</text>
+<text x="28" y="330" font-size="13">Each trade adds its fee to the pool for the current</text>
+<text x="28" y="347.7" font-size="13">epoch. One write, however many nodes there are.</text>
+<path class="line" d="M180 362L180 371"/>
+<path class="head-line" d="M180 380L175.4 371L184.6 371Z"/>
+<rect class="panel" x="12" y="382" width="336" height="28" rx="14"/>
+<text class="t" x="180" y="401" font-size="13" text-anchor="middle">After it closes</text>
+<rect class="amber" x="12" y="420" width="336" height="108" rx="14"/>
+<circle class="fill-amber" cx="36" cy="447" r="13"/>
+<text class="k" x="36" y="452" font-size="14" text-anchor="middle">4</text>
+<text class="t" x="58" y="452" font-size="15">Agree who was up</text>
+<text class="a" x="332" y="452" font-size="12" text-anchor="end">Off chain</text>
+<text x="28" y="478" font-size="13">Each node’s uptime is the weighted median of</text>
+<text x="28" y="495.7" font-size="13">what others saw. Results go in one Merkle</text>
+<text x="28" y="513.4" font-size="13">snapshot.</text>
+<path class="line" d="M180 528L180 537"/>
+<path class="head-line" d="M180 546L175.4 537L184.6 537Z"/>
+<rect class="cyan" x="12" y="548" width="336" height="90" rx="14"/>
+<circle class="fill-amber" cx="36" cy="575" r="13"/>
+<text class="k" x="36" y="580" font-size="14" text-anchor="middle">5</text>
+<text class="t" x="58" y="580" font-size="15">Open to dispute</text>
+<text class="c" x="332" y="580" font-size="12" text-anchor="end">On chain</text>
+<text x="28" y="606" font-size="13">A proposer posts the root with a bond. Anyone can</text>
+<text x="28" y="623.7" font-size="13">recompute it and prove an error.</text>
+<path class="line" d="M180 638L180 647"/>
+<path class="head-line" d="M180 656L175.4 647L184.6 647Z"/>
+<rect class="panel" x="12" y="658" width="336" height="28" rx="14"/>
+<text class="t" x="180" y="677" font-size="13" text-anchor="middle">Once final</text>
+<rect class="cyan" x="12" y="696" width="336" height="90" rx="14"/>
+<circle class="fill-amber" cx="36" cy="723" r="13"/>
+<text class="k" x="36" y="728" font-size="14" text-anchor="middle">6</text>
+<text class="t" x="58" y="728" font-size="15">Nodes claim</text>
+<text class="c" x="332" y="728" font-size="12" text-anchor="end">On chain</text>
+<text x="28" y="754" font-size="13">Each node proves its line in the snapshot and</text>
+<text x="28" y="771.7" font-size="13">collects its total owed in one claim.</text>
+<rect class="red" x="12" y="798" width="336" height="80" rx="12"/>
+<g transform="translate(26 810) scale(1.0)"><path class="line-red" d="M10 2L19 18H1ZM10 8v4.5M10 15.4v.2"/></g>
+<text class="r" x="56" y="825" font-size="13">If an error is proved, the proposer loses its</text>
+<text class="r" x="56" y="842.7" font-size="13">bond and the epoch is counted again. No</text>
+<text class="r" x="56" y="860.4" font-size="13">other node’s coins are ever at risk.</text>
+</svg>
+          <figcaption>One epoch from start to payout. An epoch is a fixed period, for example seven days.</figcaption>
+        </figure>
+
+        <h3 class="table-title">Why the simple approaches fail</h3>
+        <div class="table-wrap" tabindex="0" role="region" aria-label="Why naive approaches fail">
+          <table class="w-l">
+            <thead><tr><th scope="col">Approach</th><th scope="col">How it breaks</th><th scope="col">What this proposal does instead</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">A central service reports who is online</th><td>One operator, or one stolen key, decides who gets paid. It can be bribed, sued, hacked or switched off.</td><td>Every active node takes part in measuring the others, and anyone can repeat the count.</td></tr>
+              <tr><th scope="row">Nodes report their own heartbeats</th><td>A message saying &ldquo;I am online&rdquo; costs nothing to fake. One script can send thousands.</td><td>A node&rsquo;s word about itself counts for nothing. Only what other nodes received from it counts.</td></tr>
+              <tr><th scope="row">Pay every node inside the trade</th><td>The cost grows with each node, and the trader pays it. At about 2,400 nodes the loop no longer fits in one Ethereum transaction (<a href="#scenarios">Section 6</a>).</td><td>One write per trade, however many nodes there are.</td></tr>
+              <tr><th scope="row">Tax every token transfer</th><td>Known on Ethereum as an ERC-20 transfer tax. It charges people for moving their own tokens and breaks pools and bridges that expect the full amount to arrive. It also pays nodes in a token they must sell.</td><td>Only trades are charged, in the coin people pay with.</td></tr>
+              <tr><th scope="row">Pay out instantly on each trade</th><td>The list of active nodes has not been checked yet, and a wrong payment cannot be taken back. It also rewards nodes that appear just before a large trade.</td><td>Fees wait until the epoch&rsquo;s snapshot is final.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <ol class="steps">
+          <li><h3>Draw the checkers</h3><p>A verifiable random function (VRF) combines a public random seed with each node&rsquo;s own key. Each node learns in private whom to check and when. After the epoch it can prove that its list was genuine, so nobody can pick their own targets, and nobody knows in advance who will check them. The seed mixes the last final snapshot with fresh public randomness.</p></li>
+          <li><h3>Check each other, all epoch long</h3><p>Every active node takes part, not a chosen committee. A checker asks for random pieces of real, published data and checks them against the dataset&rsquo;s Merkle root. The request looks like any customer&rsquo;s. The checker then digitally signs the result: answered or not, correct or not, and how fast.</p></li>
+          <li><h3>Let swaps fill the pool</h3><p>Meanwhile, each trade adds its fee, in the quote asset, to a running total for the current epoch. The contract does not look at any list of nodes. The work per trade is constant, written O(1).</p></li>
+          <li>
+            <h3>Agree on who was up</h3>
+            <p>When the epoch closes, each checker&rsquo;s voice is weighted by its bond and its age. A node&rsquo;s uptime is the weighted median of what others saw: half the weight says higher, half says lower. A minority cannot move a median by reporting extreme values.</p>
+            <p class="eq"><span>weight<sub>j</sub> = min(<i>B</i><sub>j</sub>, <i>B</i><sub>max</sub>)</span> <span>&times; min(<i>A</i><sub>j</sub>, <i>A</i><sub>max</sub>)</span></p>
+            <p class="where"><i>B</i><sub>j</sub> is the lowest bond checker <i>j</i> held during the epoch and <i>A</i><sub>j</sub> its unbroken time online. Both are capped, so no one&rsquo;s voice grows without limit. A snapshot needs reports from at least two thirds of all weight.</p>
+          </li>
+          <li>
+            <h3>Post the snapshot and open it to dispute</h3>
+            <p>A proposer drawn by the same VRF posts the Merkle root on each chain and puts up a bond. The snapshot is optimistic: it stands unless someone proves an error before the dispute window closes. All the digitally signed reports behind it are published as a dataset, so anyone can recompute it.</p>
+            <p>A proven error costs the proposer its bond, part of which rewards whoever proved it. <b>This is the only slashable bond in the design.</b> Every other node keeps full custody of its coins, always.</p>
+          </li>
+          <li>
+            <h3>Claim, whenever it suits</h3>
+            <p>Once the root is final, each node collects with one short proof. The snapshot stores the running total owed since the start, and the contract pays the difference from what was already claimed. A node that skips ten epochs needs one claim, not ten.</p>
+            <p class="eq"><span>payment = total owed so far</span> <span>&minus; total already claimed</span></p>
+          </li>
+        </ol>
+
+        <div class="prose">
+          <h3>What a fraud proof can and cannot show</h3>
+          <p>A contract can check arithmetic. It can be shown that the median was computed wrongly, a digital signature is forged, a report was left out, one bond was counted for two nodes, or the totals do not match the pool.</p>
+          <p>It cannot check whether a node really answered at 3 a.m. That rests on most of the weight belonging to honest checkers:</p>
+          <ul>
+            <li>Holding more than <b>one third</b> of the weight is enough to block a snapshot by staying silent. The fees then wait for a later epoch.</li>
+            <li>Holding more than <b>half</b> is enough to set the medians: mark fake nodes as up and real ones as down.</li>
+            <li>Holding <b>two thirds</b> is enough to produce a snapshot alone and leave everyone else out.</li>
+          </ul>
+          <p>Even then, an attacker can redirect fees in the pools but cannot touch any node&rsquo;s own coins. The next section is about making those shares hard to reach.</p>
+        </div>
+        <p class="discuss"><a href="https://github.com/DigitalArsenal/sdn-incentives/issues/new?template=02-active-node-consensus.md">Discuss or challenge this section on GitHub Issues &rarr;</a></p>
+      </div>
+    </section>
+
+    <section class="block" id="fakes">
+      <div class="wrap">
+        <div class="head">
+          <p class="eyebrow">5 &middot; Fake nodes and real fleets</p>
+          <h2>Stopping Fake Nodes While Rewarding Real Fleets</h2>
+          <p class="lede">Ten real machines on ten networks should earn ten times. One machine pretending to be ten should not.</p>
+        </div>
+        <div class="prose">
+          <p><b>Running many nodes is welcome.</b> An operator with real, active nodes on separate machines and in separate regions makes the network stronger, and should earn on every one of them. The design does not ask who owns a node, and never pays less because one owner has several. It asks whether each node does its own work, from its own place on the internet.</p>
+        </div>
+
+        <figure class="diagram" style="margin-top:32px">
+<svg class="wide" viewBox="0 0 1080 662" role="img" aria-labelledby="d4-wide-t d4-wide-d">
+<title id="d4-wide-t">The two-bucket payout model</title>
+<desc id="d4-wide-d">The active nodes’ share of one epoch’s fees divides into two buckets: 60 percent for active hosting, open at the dust floor and weighted by unbroken time online and network diversity, and 40 percent for self-custodied security bonds, linear up to a cap. Both need at least 90 percent measured uptime. Examples: a dust-only newcomer earns from hosting; a bonded node earns from both; a fleet of ten machines on ten networks earns ten shares; forty containers behind one address block split one share; nodes under 90 percent and passive token holders earn nothing.</desc>
+<rect class="panel" x="28" y="28" width="1024" height="54" rx="14"/>
+<text class="t" x="540" y="61.5" font-size="17" text-anchor="middle">Active nodes’ share of one epoch’s trading fees</text>
+<path class="line-amber" d="M342 82L342 107"/>
+<path class="fill-amber" d="M342 116L337.4 107L346.6 107Z"/>
+<path class="line-cyan" d="M847 82L847 107"/>
+<path class="fill-cyan" d="M847 116L842.4 107L851.6 107Z"/>
+<rect class="amber" x="28" y="118" width="610" height="122" rx="14"/>
+<text class="a" x="50" y="158" font-size="30">60%</text>
+<text class="t" x="122" y="156" font-size="19">Active hosting</text>
+<text x="50" y="188" font-size="14.5">Open to any node with dust on the four chains. Weight is time online without a break,</text>
+<text x="50" y="207.7" font-size="14.5">times how distinct its network is.</text>
+<rect class="cyan" x="658" y="118" width="394" height="122" rx="14"/>
+<text class="c" x="680" y="158" font-size="30">40%</text>
+<text class="t" x="752" y="156" font-size="19">Security bond</text>
+<text x="680" y="188" font-size="14.5">Weight is the node’s own coins, in its own wallet,</text>
+<text x="680" y="207.7" font-size="14.5">counted evenly up to a cap.</text>
+<path class="line-amber" d="M342 240L342 257"/>
+<path class="fill-amber" d="M342 266L337.4 257L346.6 257Z"/>
+<path class="line-cyan" d="M847 240L847 257"/>
+<path class="fill-cyan" d="M847 266L842.4 257L851.6 257Z"/>
+<rect class="panel" x="28" y="268" width="1024" height="44" rx="22"/>
+<text class="t" x="540" y="295.5" font-size="15" text-anchor="middle">Both buckets: at least 90% uptime, as measured by other nodes. Below that, zero from either.</text>
+<text class="m" x="66" y="350" font-size="13">Who</text>
+<text class="a" x="470" y="350" font-size="13">From hosting (60%)</text>
+<text class="c" x="760" y="350" font-size="13">From bonds (40%)</text>
+<rect class="panel" x="28" y="364" width="1024" height="40" rx="10"/>
+<text class="t" x="66" y="389.5" font-size="14.5">Newcomer, dust on four chains</text>
+<text x="470" y="389.5" font-size="14.5">Full share once aged</text>
+<text x="760" y="389.5" font-size="14.5">Close to nothing</text>
+<rect class="panel" x="28" y="411" width="1024" height="40" rx="10"/>
+<text class="t" x="66" y="436.5" font-size="14.5">Same hosting, plus a real bond</text>
+<text x="470" y="436.5" font-size="14.5">Full share once aged</text>
+<text x="760" y="436.5" font-size="14.5">In proportion to bond</text>
+<rect class="panel" x="28" y="458" width="1024" height="40" rx="10"/>
+<text class="t" x="66" y="483.5" font-size="14.5">Fleet: 10 machines, 10 networks</text>
+<text x="470" y="483.5" font-size="14.5">10 shares</text>
+<text x="760" y="483.5" font-size="14.5">Each node’s own bond</text>
+<rect class="red" x="28" y="505" width="1024" height="40" rx="10"/>
+<g transform="translate(40 516) scale(0.9)"><path class="line-red" d="M10 2L19 18H1ZM10 8v4.5M10 15.4v.2"/></g>
+<text class="t" x="66" y="530.5" font-size="14.5">40 containers, one address block</text>
+<text x="470" y="530.5" font-size="14.5">1 share, split 40 ways</text>
+<text x="760" y="530.5" font-size="14.5">Only what is bonded</text>
+<rect class="panel" x="28" y="552" width="1024" height="40" rx="10"/>
+<text class="t" x="66" y="577.5" font-size="14.5">Online less than 90%</text>
+<text x="470" y="577.5" font-size="14.5">Nothing</text>
+<text x="760" y="577.5" font-size="14.5">Nothing</text>
+<rect class="panel" x="28" y="599" width="1024" height="40" rx="10"/>
+<text class="t" x="66" y="624.5" font-size="14.5">Holds tokens, runs no node</text>
+<text x="470" y="624.5" font-size="14.5">Nothing</text>
+<text x="760" y="624.5" font-size="14.5">Nothing</text>
+</svg>
+<svg class="narrow" viewBox="0 0 360 834" role="img" aria-labelledby="d4-narrow-t d4-narrow-d">
+<title id="d4-narrow-t">The two-bucket payout model</title>
+<desc id="d4-narrow-d">The active nodes’ share of one epoch’s fees divides into two buckets: 60 percent for active hosting, open at the dust floor and weighted by unbroken time online and network diversity, and 40 percent for self-custodied security bonds, linear up to a cap. Both need at least 90 percent measured uptime. Examples: a dust-only newcomer earns from hosting; a bonded node earns from both; a fleet of ten machines on ten networks earns ten shares; forty containers behind one address block split one share; nodes under 90 percent and passive token holders earn nothing.</desc>
+<rect class="panel" x="12" y="14" width="336" height="48" rx="14"/>
+<text class="t" x="180" y="43.5" font-size="14.5" text-anchor="middle">Active nodes’ share of one epoch</text>
+<path class="line-amber" d="M100 62L100 75"/>
+<path class="fill-amber" d="M100 84L95.4 75L104.6 75Z"/>
+<path class="line-cyan" d="M270 62L270 75"/>
+<path class="fill-cyan" d="M270 84L265.4 75L274.6 75Z"/>
+<rect class="amber" x="12" y="86" width="196" height="154" rx="14"/>
+<text class="a" x="26" y="118" font-size="24">60%</text>
+<text class="t" x="82" y="116" font-size="14.5">Active hosting</text>
+<text x="26" y="142" font-size="12.5">Dust on four chains is</text>
+<text x="26" y="159.0" font-size="12.5">enough. Weight is unbroken</text>
+<text x="26" y="176.0" font-size="12.5">time online, times how</text>
+<text x="26" y="193.0" font-size="12.5">distinct the network is.</text>
+<rect class="cyan" x="218" y="86" width="130" height="154" rx="14"/>
+<text class="c" x="230" y="118" font-size="24">40%</text>
+<text class="t" x="230" y="140" font-size="14.5">Security bond</text>
+<text x="230" y="161" font-size="12.5">The node’s own</text>
+<text x="230" y="178.0" font-size="12.5">coins, counted</text>
+<text x="230" y="195.0" font-size="12.5">evenly up to a</text>
+<text x="230" y="212.0" font-size="12.5">cap.</text>
+<path class="line-amber" d="M100 240L100 251"/>
+<path class="fill-amber" d="M100 260L95.4 251L104.6 251Z"/>
+<path class="line-cyan" d="M270 240L270 251"/>
+<path class="fill-cyan" d="M270 260L265.4 251L274.6 251Z"/>
+<rect class="panel" x="12" y="262" width="336" height="58" rx="14"/>
+<text class="t" x="180" y="286" font-size="13.5" text-anchor="middle">Both: at least 90% uptime as measured by</text>
+<text class="t" x="180" y="304.4" font-size="13.5" text-anchor="middle">other nodes, or zero</text>
+<rect class="panel" x="12" y="332" width="336" height="74" rx="10"/>
+<text class="t" x="26" y="356" font-size="13.5">Newcomer, dust on four chains</text>
+<text class="a" x="26" y="375" font-size="12.5">Hosting</text>
+<text x="88" y="375" font-size="12.5">Full share once aged</text>
+<text class="c" x="26" y="393" font-size="12.5">Bond</text>
+<text x="88" y="393" font-size="12.5">Close to nothing</text>
+<rect class="panel" x="12" y="414" width="336" height="74" rx="10"/>
+<text class="t" x="26" y="438" font-size="13.5">Same hosting, plus a real bond</text>
+<text class="a" x="26" y="457" font-size="12.5">Hosting</text>
+<text x="88" y="457" font-size="12.5">Full share once aged</text>
+<text class="c" x="26" y="475" font-size="12.5">Bond</text>
+<text x="88" y="475" font-size="12.5">In proportion to bond</text>
+<rect class="panel" x="12" y="496" width="336" height="74" rx="10"/>
+<text class="t" x="26" y="520" font-size="13.5">Fleet: 10 machines, 10 networks</text>
+<text class="a" x="26" y="539" font-size="12.5">Hosting</text>
+<text x="88" y="539" font-size="12.5">10 shares</text>
+<text class="c" x="26" y="557" font-size="12.5">Bond</text>
+<text x="88" y="557" font-size="12.5">Each node’s own bond</text>
+<rect class="red" x="12" y="578" width="336" height="74" rx="10"/>
+<g transform="translate(24 588) scale(0.85)"><path class="line-red" d="M10 2L19 18H1ZM10 8v4.5M10 15.4v.2"/></g>
+<text class="t" x="48" y="602" font-size="13.5">40 containers, one address block</text>
+<text class="a" x="26" y="621" font-size="12.5">Hosting</text>
+<text x="88" y="621" font-size="12.5">1 share, split 40 ways</text>
+<text class="c" x="26" y="639" font-size="12.5">Bond</text>
+<text x="88" y="639" font-size="12.5">Only what is bonded</text>
+<rect class="panel" x="12" y="660" width="336" height="74" rx="10"/>
+<text class="t" x="26" y="684" font-size="13.5">Online less than 90%</text>
+<text class="a" x="26" y="703" font-size="12.5">Hosting</text>
+<text x="88" y="703" font-size="12.5">Nothing</text>
+<text class="c" x="26" y="721" font-size="12.5">Bond</text>
+<text x="88" y="721" font-size="12.5">Nothing</text>
+<rect class="panel" x="12" y="742" width="336" height="74" rx="10"/>
+<text class="t" x="26" y="766" font-size="13.5">Holds tokens, runs no node</text>
+<text class="a" x="26" y="785" font-size="12.5">Hosting</text>
+<text x="88" y="785" font-size="12.5">Nothing</text>
+<text class="c" x="26" y="803" font-size="12.5">Bond</text>
+<text x="88" y="803" font-size="12.5">Nothing</text>
+</svg>
+          <figcaption>Choice 1, the two-bucket model, with six examples. The red row is an attack.</figcaption>
+        </figure>
+
+        <div class="prose">
+          <h3>Choice 1: two buckets</h3>
+          <p>The nodes&rsquo; share of the fees is divided in two before anyone is paid.</p>
+          <ul>
+            <li><b>60% for active hosting.</b> Open to any node at the four-chain dust floor. A node&rsquo;s weight is its unbroken time online, up to a cap, multiplied by how distinct its network is.</li>
+            <li><b>40% for security bonds.</b> Shared in proportion to the coins each node keeps in its own custody, up to a cap for each node.</li>
+          </ul>
+          <p>Both buckets need at least 90% uptime as measured by other nodes. In a seven-day epoch, that leaves 16.8 hours for updates and outages. Below it, a node earns nothing from either bucket for that epoch. Token holders who run no node earn 0% from both.</p>
+          <p class="eq"><span>share<sub>i</sub> = 0.60 &times; <i>h</i><sub>i</sub> &divide; &Sigma;<i>h</i></span> <span>+ 0.40 &times; <i>b</i><sub>i</sub> &divide; &Sigma;<i>b</i></span><br><span><i>h</i><sub>i</sub> = <i>g</i><sub>i</sub> &times; min(<i>A</i><sub>i</sub> &divide; <i>A</i><sub>max</sub>, 1) &times; <i>d</i><sub>i</sub></span><br><span><i>b</i><sub>i</sub> = <i>g</i><sub>i</sub> &times; min(<i>B</i><sub>i</sub>, <i>B</i><sub>max</sub>)</span></p>
+          <p class="where"><i>g</i><sub>i</sub> is 1 if node <i>i</i> has dust on all four chains and at least 90% uptime, otherwise 0. <i>A</i><sub>i</sub> is its unbroken time online. <i>B</i><sub>i</sub> is its lowest bond during the epoch. <i>d</i><sub>i</sub> is network diversity: 1 for a node alone in its address block (subnet), 1&divide;<i>k</i> for each of <i>k</i> nodes that share one, with a further limit on how much any one internet provider (ASN) can carry.</p>
+        </div>
+
+        <h3 class="table-title">Five ways to get paid without a real active node</h3>
+        <div class="table-wrap" tabindex="0" role="region" aria-label="Five-attack threat matrix">
+          <table class="w-l">
+            <thead><tr><th scope="col">Attack</th><th scope="col">How it works</th><th scope="col">What stops it</th><th scope="col">What is left</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">The fake crowd<br><small>Dust-Sybil cartel</small></th><td>Thousands of dust-only identities vouch for each other and try to reach 51% of the vote, or 67% to run it alone.</td><td>Votes are weighted by bond and age, not counted by head. For example, 10,000 day-old nodes with $0.01 each, against 100 nodes with $1,000 held for 90 days, have about 0.001% of the weight. Checkers are assigned at random, so friends cannot choose to check each other.</td><td><span class="risk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" aria-label="Warning" role="img"><path d="M12 3L22 20.5H2Z"/><path d="M12 10v5M12 17.8v.2"/></svg><span>A cartel with real money and patience. Bonds are not locked, so the cost is keeping the capital idle, not losing it.</span></span></td></tr>
+              <tr><th scope="row">One server wearing 1,000 hats<br><small>Container packing</small></th><td>One machine runs a thousand containers, each posing as a separate node.</td><td>Nodes in one address block split one node&rsquo;s hosting weight. Many identities are also challenged in the same second, each for different data, so one machine must do the work of a thousand.</td><td><span class="risk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" aria-label="Warning" role="img"><path d="M12 3L22 20.5H2Z"/><path d="M12 10v5M12 17.8v.2"/></svg><span>Rented addresses across many networks. The defense works only if renting costs more than the share it earns.</span></span></td></tr>
+              <tr><th scope="row">The lazy fetcher<br><small>Storage parasite</small></th><td>A node stores nothing. When asked, it quickly copies the answer from an honest peer.</td><td>Random pieces of data, with a deadline shorter than a round trip to someone else. Each node could also store its copy scrambled with its own key, so that a peer&rsquo;s copy is no use.</td><td><span class="risk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" aria-label="Warning" role="img"><path d="M12 3L22 20.5H2Z"/><path d="M12 10v5M12 17.8v.2"/></svg><span>A parasite sitting next to a fast peer. Scrambled copies fix this but cost every honest node extra work.</span></span></td></tr>
+              <tr><th scope="row">The selective free-rider<br><small>Answers only the checkers</small></th><td>A node serves its checkers perfectly and ignores real users.</td><td>Checks use the same requests, timing and connections as ordinary traffic. Who the checkers were is revealed only after the epoch.</td><td><span class="risk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" aria-label="Warning" role="img"><path d="M12 3L22 20.5H2Z"/><path d="M12 10v5M12 17.8v.2"/></svg><span>Traffic patterns may still give checkers away. Receipts from real customers would help, but can be faked by friends.</span></span></td></tr>
+              <tr><th scope="row">The sleeper and the sniper<br><small>Dormant age-farming and just-in-time (JIT) swap sniping</small></th><td>The sleeper registers early and stays off, to collect age. The sniper switches on just before a large trade.</td><td>Age grows only in epochs with at least 90% uptime, and a missed epoch cuts it back. Pay depends on the whole epoch, so the moment of a trade does not matter. The lowest bond in the epoch is the one that counts, so coins cannot hop between nodes.</td><td><span class="risk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" aria-label="Warning" role="img"><path d="M12 3L22 20.5H2Z"/><path d="M12 10v5M12 17.8v.2"/></svg><span>An honest node with a long outage also loses age. How fast it should recover is open.</span></span></td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="prose">
+          <h3>The splitting trap: why bonds count evenly</h3>
+          <p>A tempting idea is to favor small operators by giving each extra dollar of bond a little less weight, for example by using its square root. It does the reverse. With a square-root rule, $10,000 on one node scores 100. Split over 100 identities, the same money scores 1,000. The large holder gains ten times by pretending to be a crowd, and the honest small operator does not.</p>
+          <p>Counting evenly removes the reason to split: $10,000 earns the same bond weight on one node or on a hundred. Above the cap, more coins only help on another node, and that node must pass its own 90% test. The hosting bucket is different, because it does pay per node. That is why it depends on the network and data checks in the table, not on money.</p>
+
+          <h3>Choice 2: one combined score</h3>
+          <p>The alternative is a single pool with one score per node. The bond then multiplies the hosting weight, where Choice 1 pays it separately:</p>
+          <p class="eq"><span>score<sub>i</sub> = <i>h</i><sub>i</sub> &times; (1 + &lambda; &times; min(<i>B</i><sub>i</sub>, <i>B</i><sub>max</sub>) &divide; <i>B</i><sub>max</sub>)</span></p>
+          <p class="where">&lambda; sets how much a full bond is worth. At &lambda; = 1, a fully bonded node earns twice as much as a dust-only node with the same hosting.</p>
+        </div>
+
+        <h3 class="table-title">The two choices compared</h3>
+        <div class="table-wrap" tabindex="0" role="region" aria-label="Choice 1 and Choice 2 compared">
+          <table class="w-m">
+            <thead><tr><th scope="col">Question</th><th scope="col">Choice 1: two buckets</th><th scope="col">Choice 2: one combined score</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">What does a dust-only node earn?</th><td>A share of a protected 60%, however large other bonds grow.</td><td>Less and less as others add bonds. &lambda; limits how far it falls.</td></tr>
+              <tr><th scope="row">Can a bond earn without good hosting?</th><td><b>Yes, this is its weak point.</b> A bonded node in a crowded data center still gets its full bond share if it passes 90%.</td><td>No. Weak hosting shrinks the whole score.</td></tr>
+              <tr><th scope="row">What if few nodes post bonds?</th><td>Each bond earns more, which attracts more bonds. With none, the bucket rolls into the next epoch.</td><td>Nothing special happens.</td></tr>
+              <tr><th scope="row">Does splitting a bond help?</th><td>No, up to the cap. Each extra node still earns hosting pay if it passes as distinct.</td><td>The same. The bond part adds up evenly, and each extra node brings its own base score.</td></tr>
+              <tr><th scope="row">How easy is it to explain and audit?</th><td>Two sums, each with one purpose.</td><td>One sum, but &lambda; mixes two goals in one number.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="fine">This draft leads with Choice 1 because it protects newcomers. The choice is not final, and a good argument for Choice 2, or for something else, is welcome.</p>
+        <p class="discuss"><a href="https://github.com/DigitalArsenal/sdn-incentives/issues/new?template=01-attack-vector.md">Discuss or challenge this section on GitHub Issues &rarr;</a></p>
+      </div>
+    </section>
+
+    <section class="block" id="scenarios">
+      <div class="wrap">
+        <div class="head">
+          <p class="eyebrow">6 &middot; Scenarios</p>
+          <h2>What The Numbers Would Look Like</h2>
+          <p class="lede">Three tables that follow from the example percentages by arithmetic alone.</p>
+        </div>
+        <p class="model-label"><b>Illustrative parametric model &mdash; neither forecast nor nowcast; no $SDN token or live fee pool exists.</b> Volumes, node counts and shares are assumed inputs. None of them was measured.</p>
+
+        <h3 class="table-title">(a) Monthly base amount per active node</h3>
+        <p class="fine">Combined daily trading volume on all four chains &times; 0.50% &times; 30 days &divide; active nodes. The large figure is the average over both buckets. The small one is the hosting bucket alone (60%), the average for nodes with only dust.</p>
+        <div class="table-wrap" tabindex="0" role="region" aria-label="Monthly base amount per active node">
+          <table class="w-s num">
+            <thead><tr><th scope="col">Active nodes</th><th scope="col">$100k a day</th><th scope="col">$1M a day</th><th scope="col">$10M a day</th><th scope="col">$50M a day</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">50</th><td><b>$300</b><small>$180 hosting only</small></td><td><b>$3,000</b><small>$1,800 hosting only</small></td><td><b>$30,000</b><small>$18,000 hosting only</small></td><td><b>$150,000</b><small>$90,000 hosting only</small></td></tr>
+              <tr><th scope="row">250</th><td><b>$60</b><small>$36 hosting only</small></td><td><b>$600</b><small>$360 hosting only</small></td><td><b>$6,000</b><small>$3,600 hosting only</small></td><td><b>$30,000</b><small>$18,000 hosting only</small></td></tr>
+              <tr><th scope="row">1,000</th><td><b>$15</b><small>$9 hosting only</small></td><td><b>$150</b><small>$90 hosting only</small></td><td><b>$1,500</b><small>$900 hosting only</small></td><td><b>$7,500</b><small>$4,500 hosting only</small></td></tr>
+              <tr><th scope="row">5,000</th><td><b>$3</b><small>$1.80 hosting only</small></td><td><b>$30</b><small>$18 hosting only</small></td><td><b>$300</b><small>$180 hosting only</small></td><td><b>$1,500</b><small>$900 hosting only</small></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="fine">The low end matters most. At $100k a day and 1,000 nodes, the average is $15 a month, which may not cover the cost of a server. Fees alone would not carry a large network at low volume.</p>
+
+        <h3 class="table-title">(b) Trading $1,000,000 with yourself</h3>
+        <p class="fine">Fee 1.00%, split 0.50% to nodes, 0.35% to the creator and 0.15% to the locked reserve. Results are before network fees, which make every one of them worse.</p>
+        <div class="table-wrap" tabindex="0" role="region" aria-label="Expected value of wash trading">
+          <table class="w-m num">
+            <thead><tr><th scope="col">Attacker&rsquo;s share of node payouts (<i>s</i>)</th><th scope="col">Fee paid</th><th scope="col">Back as a node</th><th scope="col">Result, trader only</th><th scope="col">Back as creator</th><th scope="col">Result, trader and creator</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">1%</th><td>$10,000</td><td>$50</td><td><b>&minus;$9,950</b><small>&minus;0.995%</small></td><td>$3,500</td><td><b>&minus;$6,450</b><small>&minus;0.645%</small></td></tr>
+              <tr><th scope="row">10%</th><td>$10,000</td><td>$500</td><td><b>&minus;$9,500</b><small>&minus;0.950%</small></td><td>$3,500</td><td><b>&minus;$6,000</b><small>&minus;0.600%</small></td></tr>
+              <tr><th scope="row">50%</th><td>$10,000</td><td>$2,500</td><td><b>&minus;$7,500</b><small>&minus;0.750%</small></td><td>$3,500</td><td><b>&minus;$4,000</b><small>&minus;0.400%</small></td></tr>
+              <tr><th scope="row">100%</th><td>$10,000</td><td>$5,000</td><td><b>&minus;$5,000</b><small>&minus;0.500%</small></td><td>$3,500</td><td><b>&minus;$1,500</b><small>&minus;0.150%</small></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="fine">Every result is a loss. The smallest, 0.15%, needs every active node on the network and the token itself. The conditions behind this are in <a href="#economics">Section 2</a>.</p>
+
+        <h3 class="table-title">(c) Cost of each trade as the network grows</h3>
+        <p class="fine">Lowest possible bookkeeping cost on Ethereum, in gas, its unit of computing cost. The loop reads each node&rsquo;s address (2,100) and updates its balance (5,000).&#8288;<sup><a href="#s11">[11]</a></sup> The hook updates one total (5,000). A real hook adds a fixed amount for its call and transfer.</p>
+        <div class="table-wrap" tabindex="0" role="region" aria-label="Gas per trade for a loop and for one write">
+          <table class="w-m num">
+            <thead><tr><th scope="col">Active nodes (<i>N</i>)</th><th scope="col">Pay every node in the trade, O(N)</th><th scope="col">Fits in one transaction?</th><th scope="col">One write in the hook, O(1)</th><th scope="col">Hashes to prove a later claim</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">10</th><td>71,000</td><td>Yes</td><td>5,000</td><td>4</td></tr>
+              <tr><th scope="row">100</th><td>710,000</td><td>Yes</td><td>5,000</td><td>7</td></tr>
+              <tr><th scope="row">1,000</th><td>7,100,000</td><td>Yes</td><td>5,000</td><td>10</td></tr>
+              <tr><th scope="row">10,000</th><td>71,000,000</td><td><b>No</b></td><td>5,000</td><td>14</td></tr>
+              <tr><th scope="row">100,000</th><td>710,000,000</td><td><b>No</b></td><td>5,000</td><td>17</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="fine">Ethereum limits one transaction to 16,777,216 gas.&#8288;<sup><a href="#s12">[12]</a></sup> The loop reaches that at 2,363 nodes. Gas prices are those in force in December 2026. A planned Ethereum upgrade may change them, but the loop would still grow with every node.</p>
+        <p class="discuss"><a href="https://github.com/DigitalArsenal/sdn-incentives/issues/new?template=04-launchpad-economics.md">Discuss or challenge this section on GitHub Issues &rarr;</a></p>
+      </div>
+    </section>
+
+    <section class="block" id="questions">
+      <div class="wrap">
+        <div class="head">
+          <p class="eyebrow">7 &middot; Open questions</p>
+          <h2>What We Do Not Know Yet</h2>
+          <p class="lede">These are the points where the design is weakest. Answers, attacks and better ideas all belong in GitHub Issues.</p>
+        </div>
+        <div class="table-wrap" tabindex="0" role="region" aria-label="Open RFC questions">
+          <table class="w-m">
+            <thead><tr><th scope="col">Question</th><th scope="col">Why it is hard</th><th scope="col">Where to answer</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Can a node prove it is a separate machine?</th><td>Address blocks and providers are only hints. They can be rented, and they can penalize an honest data center or a shared home connection.</td><td class="nowrap"><a href="https://github.com/DigitalArsenal/sdn-incentives/issues/new?template=01-attack-vector.md">Attack vector</a></td></tr>
+              <tr><th scope="row">Is weight by bond and age fair?</th><td>It stops dust crowds, but favors those who are rich and early. Caps soften this without removing it.</td><td class="nowrap"><a href="https://github.com/DigitalArsenal/sdn-incentives/issues/new?template=02-active-node-consensus.md">Consensus</a></td></tr>
+              <tr><th scope="row">How does it start safely?</th><td>In the first weeks few nodes have any bond or age, so a majority of the vote is cheap to buy.</td><td class="nowrap"><a href="https://github.com/DigitalArsenal/sdn-incentives/issues/new?template=02-active-node-consensus.md">Consensus</a></td></tr>
+              <tr><th scope="row">Where does the random seed come from?</th><td>All four chains need the same seed, and whoever helps make it may be able to nudge it.</td><td class="nowrap"><a href="https://github.com/DigitalArsenal/sdn-incentives/issues/new?template=02-active-node-consensus.md">Consensus</a></td></tr>
+              <tr><th scope="row">How are bonds on four chains compared?</th><td>Adding bitcoin, ether, SOL and SUI needs prices, and any price source can be attacked.</td><td class="nowrap"><a href="https://github.com/DigitalArsenal/sdn-incentives/issues/new?template=03-multichain-mechanics.md">Multichain</a></td></tr>
+              <tr><th scope="row">Which Bitcoin layer, and what if it closes?</th><td>Each has its own bridge and its own operators.</td><td class="nowrap"><a href="https://github.com/DigitalArsenal/sdn-incentives/issues/new?template=03-multichain-mechanics.md">Multichain</a></td></tr>
+              <tr><th scope="row">What if trading moves to a pool without the fee?</th><td>Anyone can open a second pool for the same token. Locked liquidity keeps the official pool deep, but cannot force people to use it.</td><td class="nowrap"><a href="https://github.com/DigitalArsenal/sdn-incentives/issues/new?template=04-launchpad-economics.md">Launchpad</a></td></tr>
+              <tr><th scope="row">Are 60/40, 90% and 0.50/0.35/0.15 the right numbers?</th><td>They are starting points, not results.</td><td class="nowrap"><a href="https://github.com/DigitalArsenal/sdn-incentives/issues/new?template=04-launchpad-economics.md">Launchpad</a></td></tr>
+              <tr><th scope="row">How long should an epoch and its dispute window be?</th><td>Short ones pay sooner. Long ones give people more time to find errors.</td><td class="nowrap"><a href="https://github.com/DigitalArsenal/sdn-incentives/issues/new?template=02-active-node-consensus.md">Consensus</a></td></tr>
+              <tr><th scope="row">What would the law say?</th><td>Tokens, fee sharing and bonding curves are treated differently in each country. No legal review has been published.</td><td class="nowrap"><a href="https://github.com/DigitalArsenal/sdn-incentives/issues/new?template=05-general-feedback.md">General</a></td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="head" id="faq" style="margin-top:72px">
+          <p class="eyebrow">Questions and answers</p>
+          <h2>Frequently Asked Questions</h2>
+        </div>
+        <div class="faq">
+          <details class="more"><summary>Can I buy $SDN?</summary><div class="body"><p>No. It does not exist. Anyone selling it, giving it away or asking you to connect a wallet for it is running a scam.</p></div></details>
+          <details class="more"><summary>When will this launch?</summary><div class="body"><p>There is no date, and no decision to launch. The purpose of this page is to find out whether the design holds up.</p></div></details>
+          <details class="more"><summary>Will holding a token earn me anything?</summary><div class="body"><p>Not from trading fees. In this proposal, people who only hold a token receive 0%. Fees go to active nodes, to the token&rsquo;s creator and to the locked reserve.</p></div></details>
+          <details class="more"><summary>Would I have to lock up coins to run a node?</summary><div class="body"><p>No. Joining takes a dust balance on each of the four chains, and a larger bond is optional. Both stay in your own wallet, and you can move them at any time. Only a node that offers to propose a snapshot puts up a bond that it can lose.</p></div></details>
+          <details class="more"><summary>May I run more than one node?</summary><div class="body"><p>Yes. If each is a real, active node on its own machine and network, each should earn. What does not pay is one machine pretending to be many.</p></div></details>
+          <details class="more"><summary>Why four chains?</summary><div class="body"><p>People already hold value and trade on different chains, and one wallet can cover all four. It also means that no single chain&rsquo;s outage can stop every payout.</p></div></details>
+          <details class="more"><summary>Do I need any of this to use Space Data Network?</summary><div class="body"><p>No. You can run a node, publish data and sell it for ordinary payment today, with no token involved. See <a href="https://spacedatanetwork.org/onboarding.html">how to get started</a>.</p></div></details>
+          <details class="more"><summary>Where is the code?</summary><div class="body"><p>There is none. Contract code published before the design is settled could be copied by scammers and mistaken for something official. Please describe ideas in words, equations or drawings.</p></div></details>
+          <details class="more"><summary>How do I give feedback?</summary><div class="body"><p>Open an issue. There is a form for each subject:</p>
+            <ul>
+              <li><a href="https://github.com/DigitalArsenal/sdn-incentives/issues/new?template=01-attack-vector.md">Report an attack or exploit</a></li>
+              <li><a href="https://github.com/DigitalArsenal/sdn-incentives/issues/new?template=02-active-node-consensus.md">Active-node measurement and consensus</a></li>
+              <li><a href="https://github.com/DigitalArsenal/sdn-incentives/issues/new?template=03-multichain-mechanics.md">Mechanics on the four chains</a></li>
+              <li><a href="https://github.com/DigitalArsenal/sdn-incentives/issues/new?template=04-launchpad-economics.md">Launchpad and fee economics</a></li>
+              <li><a href="https://github.com/DigitalArsenal/sdn-incentives/issues/new?template=05-general-feedback.md">Anything else</a></li>
+            </ul></div></details>
+        </div>
+        <p class="discuss"><a href="https://github.com/DigitalArsenal/sdn-incentives/issues/new?template=05-general-feedback.md">Discuss or challenge this section on GitHub Issues &rarr;</a></p>
+
+        <div class="sources" id="sources">
+          <h3>Sources</h3>
+          <p>Read on December 30, 2026. What the node software does today was checked in its source code and in the standards&rsquo; schemas on the same day.</p>
+          <ol>
+            <li id="s1">Stripe, <a href="https://docs.stripe.com/api/crypto/onramp_sessions/object">Crypto Onramp Session object</a>: destination currencies and networks.</li>
+            <li id="s2">Bitcoin Core, <a href="https://github.com/bitcoin/bitcoin/blob/master/src/policy/policy.cpp">relay policy</a>: 546 satoshis at the default rate for a non-segwit address.</li>
+            <li id="s3">Solana, <a href="https://solana.com/upgrades/reduced-rent">Reduced rent</a>. The figure itself was read from the Solana main network.</li>
+            <li id="s4">Stacks, <a href="https://docs.stacks.co/learn/sbtc/security-model-of-sbtc">Security model of sBTC</a>; Rootstock, <a href="https://dev.rootstock.io/concepts/powpeg/">PowPeg</a>; Citrea, <a href="https://docs.citrea.xyz/essentials/clementine-trust-minimized-bitcoin-bridge">Clementine bridge</a>.</li>
+            <li id="s5">The Block, <a href="https://www.theblock.co/amp/post/404216/bitcoin-layer-2-botanix-to-wind-down-network-urges-users-to-withdraw-assets">Botanix to wind down network</a>.</li>
+            <li id="s6">Uniswap, <a href="https://github.com/Uniswap/v4-core/blob/main/src/libraries/Hooks.sol">v4 hook permissions and return values</a>.</li>
+            <li id="s7">Solana, <a href="https://solana.com/docs/core/programs/precompiles">Precompiles</a>: built-in Ed25519 checks.</li>
+            <li id="s8">Solana, <a href="https://solana.com/docs/tokens/extensions/transfer-fees">Transfer fees</a> in Token-2022.</li>
+            <li id="s9">Sui, <a href="https://docs.sui.io/onchain-finance/closed-loop-token/">Closed-loop token</a> and token policy.</li>
+            <li id="s10">Sui, <a href="https://docs.sui.io/onchain-finance/deepbook/deepbookv3/fees-and-funding">DeepBook fees and funding</a>.</li>
+            <li id="s11">Ethereum, <a href="https://eips.ethereum.org/EIPS/eip-2929">EIP-2929</a>: prices for reading and updating storage.</li>
+            <li id="s12">Ethereum, <a href="https://eips.ethereum.org/EIPS/eip-7825">EIP-7825</a>: transaction gas limit cap.</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+    <section id="stack" data-sdn-stack="incentives"></section>
+  </main>
+  <footer class="sdn-footer">
+    <div class="sdn-footer-inner">
+      <a class="sdn-footer-brand" href="https://spacedatanetwork.org/">Space Data Network</a>
+      <nav class="sdn-footer-links" aria-label="Footer">
+        <a href="#top">Home</a>
+        <a href="#economics">Economics</a>
+        <a href="#active">Active nodes</a>
+        <a href="#fakes">Fake nodes</a>
+        <a href="#faq">FAQ</a>
+        <a href="https://spacedatanetwork.org/whitepapers/adversarial-security.html">Adversarial Security whitepaper</a>
+        <a href="https://github.com/DigitalArsenal/sdn-incentives/issues">Issues</a>
+        <a href="https://github.com/DigitalArsenal/sdn-incentives">GitHub</a>
+      </nav>
+      <p class="sdn-footer-legal">MIT License &middot; &copy; Edgesource Corporation &middot; <a href="mailto:tj@edgesource.com">tj@edgesource.com</a></p>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Read the proposal
+    url: https://digitalarsenal.github.io/sdn-incentives/
+    about: The full concept, with diagrams, tables and open questions.
+  - name: Persistent Adversarial Security whitepaper
+    url: https://spacedatanetwork.org/whitepapers/adversarial-security.html
+    about: Why coins left at a key's own addresses are evidence that the key is safe.
+  - name: Space Data Network software issues
+    url: https://github.com/DigitalArsenal/space-data-network/issues
+    about: For bugs in the node software that exists today, not in this proposal.
