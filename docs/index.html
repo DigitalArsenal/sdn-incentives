@@ -13,7 +13,7 @@
   <link rel="stylesheet" href="site.css">
   <link rel="stylesheet" href="media/reel/reel.css">
   <style>
-    :root { --sdn-stack-footer-height: 40px; --sdn-stack-header-height: 52px; --status-banner-height: 36px; }
+    :root { --sdn-stack-footer-height: 40px; --sdn-stack-header-height: 52px; --status-banner-height: 44px; }
   </style>
 </head>
 <body>
@@ -42,8 +42,8 @@
   <button type="button" class="status-banner" id="status-banner" aria-haspopup="dialog" aria-controls="status-modal">
     <span class="status-banner-inner">
       <span class="status-dot" aria-hidden="true"></span>
-      <span class="status-text-full">Pre-launch concept &middot; No $SDN token or contracts exist yet</span>
-      <span class="status-text-short">Pre-launch &middot; No $SDN token yet</span>
+      <span class="status-text-full">Pre-launch concept &middot; No $SDN token yet</span>
+      <span class="status-text-short">Pre-launch</span>
       <span class="status-cta">Details</span>
     </span>
   </button>
@@ -74,16 +74,16 @@
           <h2>What Exists Today, And What Is Only Proposed</h2>
           <p class="lede">The building blocks run in Space Data Network (SDN) node software on Bitcoin, Ethereum and Solana. Sui and every contract are proposals.</p>
         </div>
-        <div class="table-wrap" tabindex="0" role="region" aria-label="What runs today and what is proposed">
+        <div class="table-wrap" role="region" aria-label="What runs today and what is proposed">
           <table class="w-m">
             <thead><tr><th scope="col">Component</th><th scope="col">Live today</th><th scope="col">Proposed</th></tr></thead>
             <tbody>
-              <tr><th scope="row">Identity<br><a href="https://github.com/DigitalArsenal/spacedatastandards.org/tree/main/schema/EPM">$EPM</a> <code>CHAIN_PROOFS</code></th><td>Binds a node&rsquo;s Bitcoin, Ethereum and Ed25519 (Solana) addresses to its identity key.</td><td>Sui, which also uses Ed25519.</td></tr>
-              <tr><th scope="row">Bonds<br><a href="https://github.com/DigitalArsenal/spacedatastandards.org/tree/main/schema/WHA">$WHA</a></th><td>A node reads, values and publishes its BTC, ETH and SOL balances every 15 minutes.</td><td>Sui balances. How long each balance was held.</td></tr>
-              <tr><th scope="row">Storefront<br><a href="https://github.com/DigitalArsenal/spacedatastandards.org/tree/main/schema/STF">$STF</a>, <a href="https://github.com/DigitalArsenal/spacedatastandards.org/tree/main/schema/PUR">$PUR</a></th><td>Buyers pay the provider&rsquo;s own BTC, ETH or SOL address, or its own Stripe account. Once connected to a chain, the node verifies payment before granting access.</td><td>Sui payments. Card-to-stablecoin on-ramp.</td></tr>
-              <tr><th scope="row">Dataset roots<br><a href="https://github.com/DigitalArsenal/spacedatastandards.org/tree/main/schema/PNM">$PNM</a>, <a href="https://github.com/DigitalArsenal/spacedatastandards.org/tree/main/schema/DPM">$DPM</a></th><td>Digitally signed manifests carry Merkle roots. Any record can be checked against its dataset.</td><td>Random probes that test whether a node really holds the data.</td></tr>
-              <tr><th scope="row">Uptime<br><a href="https://github.com/DigitalArsenal/spacedatastandards.org/tree/main/schema/PRR">$PRR</a></th><td>Each node keeps private notes on its peers.</td><td>Network-wide uptime consensus and epoch snapshots.</td></tr>
-              <tr><th scope="row">$SDN token, Launchpad, fee pools, payouts</th><td><b>None.</b></td><td>Concept only. No contract on any chain. No schedule.</td></tr>
+              <tr><th scope="row">Identity<br><a href="https://github.com/DigitalArsenal/spacedatastandards.org/tree/main/schema/EPM">$EPM</a> <code>CHAIN_PROOFS</code></th><td data-label="Live today">Binds BTC, ETH and SOL keys to a node.</td><td data-label="Proposed">Add Sui (Ed25519).</td></tr>
+              <tr><th scope="row">Bonds<br><a href="https://github.com/DigitalArsenal/spacedatastandards.org/tree/main/schema/WHA">$WHA</a></th><td data-label="Live today">Publishes BTC, ETH and SOL balances every 15 min.</td><td data-label="Proposed">Sui balances and hold time.</td></tr>
+              <tr><th scope="row">Storefront<br><a href="https://github.com/DigitalArsenal/spacedatastandards.org/tree/main/schema/STF">$STF</a>, <a href="https://github.com/DigitalArsenal/spacedatastandards.org/tree/main/schema/PUR">$PUR</a></th><td data-label="Live today">Direct BTC, ETH, SOL or Stripe payment; node verifies access.</td><td data-label="Proposed">Sui payments; card-to-stablecoin on-ramp.</td></tr>
+              <tr><th scope="row">Dataset roots<br><a href="https://github.com/DigitalArsenal/spacedatastandards.org/tree/main/schema/PNM">$PNM</a>, <a href="https://github.com/DigitalArsenal/spacedatastandards.org/tree/main/schema/DPM">$DPM</a></th><td data-label="Live today">Digitally signed Merkle roots verify any record.</td><td data-label="Proposed">Random probes proving nodes hold data.</td></tr>
+              <tr><th scope="row">Uptime<br><a href="https://github.com/DigitalArsenal/spacedatastandards.org/tree/main/schema/PRR">$PRR</a></th><td data-label="Live today">Private per-peer notes.</td><td data-label="Proposed">Network uptime consensus and epoch snapshots.</td></tr>
+              <tr><th scope="row">$SDN token, Launchpad, pools</th><td data-label="Live today"><b>None.</b></td><td data-label="Proposed">Concept only. No contracts or schedule.</td></tr>
             </tbody>
           </table>
         </div>
@@ -361,14 +361,14 @@
           <figcaption>Every chain checks claims against the same root.</figcaption>
         </figure>
 
-        <div class="table-wrap" tabindex="0" role="region" aria-label="Address, joining amount, bond, payment and fee venue on the four chains">
+        <div class="table-wrap" role="region" aria-label="Address, joining amount, bond, payment and fee venue on the four chains">
           <table class="w-l">
-            <thead><tr><th scope="col">Chain and derivation path</th><th scope="col">Dust to join</th><th scope="col"><span class="nowrap">Self-custodied</span> bond, direct payment</th><th scope="col">Fee venue (candidate)</th><th scope="col">Limits</th></tr></thead>
+            <thead><tr><th scope="col">Chain &amp; path</th><th scope="col">Join dust</th><th scope="col">Bond &amp; pay</th><th scope="col">Fee venue</th><th scope="col">Limits</th></tr></thead>
             <tbody>
-              <tr><th scope="row">Bitcoin<br><code class="nowrap">m/44'/0'/0'/0/0</code></th><td>546 satoshis&#8288;<sup><a href="#s2">[2]</a></sup></td><td>Live today</td><td>Epoch root anchored on Bitcoin L1. Trades and claims on an L2: Stacks (sBTC), Citrea (cBTC) or Rootstock (RBTC).</td><td><b>L1 has no pools or hooks, so no fee can be collected there.</b> L2s add bridge risk: sBTC trusts 70% of a signer group, Rootstock a federation, Citrea one honest signer.&#8288;<sup><a href="#s4">[4]</a></sup> They also close: Botanix set final withdrawals for July 9, 2026.&#8288;<sup><a href="#s5">[5]</a></sup></td></tr>
-              <tr><th scope="row">Ethereum and L2s<br><code class="nowrap">m/44'/60'/0'/0/0</code></th><td>1 wei</td><td>Live today</td><td>Uniswap v4 pool. Hooks charge the fee and refuse liquidity withdrawals.</td><td>Charging the quote asset every time takes both before-swap and after-swap steps.&#8288;<sup><a href="#s6">[6]</a></sup> No built-in Ed25519 check, so nodes also sign the snapshot with their Ethereum-type key.</td></tr>
-              <tr><th scope="row">Solana<br><code class="nowrap">m/44'/501'/0'/0'</code></th><td>~329,600 lamports, the rent minimum on December 30, 2026, and falling&#8288;<sup><a href="#s3">[3]</a></sup></td><td>Live today</td><td>Locked pool with a quote-asset fee. Checks Ed25519 natively.&#8288;<sup><a href="#s7">[7]</a></sup></td><td>The Token-2022 transfer fee does not fit. It charges the token itself, on every transfer.&#8288;<sup><a href="#s8">[8]</a></sup></td></tr>
-              <tr><th scope="row">Sui<br><code class="nowrap">m/44'/784'/0'/0'/0'</code></th><td>1 MIST</td><td>Proposed. Wallet path only today.</td><td>Move pool with a quote-asset fee, or an exchange with fee hooks. Checks Ed25519 in contracts.</td><td>A token under a <code>TokenPolicy</code> cannot sit in an open pool.&#8288;<sup><a href="#s9">[9]</a></sup> DeepBook documents no way to add an outside fee.&#8288;<sup><a href="#s10">[10]</a></sup></td></tr>
+              <tr><th scope="row">Bitcoin<br><code class="nowrap">m/44'/0'/0'/0/0</code></th><td data-label="Join dust">546 sats&#8288;<sup><a href="#s2">[2]</a></sup></td><td data-label="Bond &amp; pay">Live today</td><td data-label="Fee venue">L1 root anchor; L2 pools on Stacks (sBTC), Citrea (cBTC) or Rootstock (RBTC).</td><td data-label="Limits"><b>No L1 pools or hooks.</b> L2 bridges add trust&#8288;<sup><a href="#s4">[4]</a></sup> and can shut down (Botanix closed July 2026).&#8288;<sup><a href="#s5">[5]</a></sup></td></tr>
+              <tr><th scope="row">Ethereum &amp; L2s<br><code class="nowrap">m/44'/60'/0'/0/0</code></th><td data-label="Join dust">1 wei</td><td data-label="Bond &amp; pay">Live today</td><td data-label="Fee venue">Uniswap v4 hook takes fees and locks liquidity.</td><td data-label="Limits">Quote fees need before/after-swap hooks.&#8288;<sup><a href="#s6">[6]</a></sup> No native Ed25519; nodes co-sign with EVM key.</td></tr>
+              <tr><th scope="row">Solana<br><code class="nowrap">m/44'/501'/0'/0'</code></th><td data-label="Join dust">~329,600 lamports&#8288;<sup><a href="#s3">[3]</a></sup></td><td data-label="Bond &amp; pay">Live today</td><td data-label="Fee venue">Locked pool with quote-asset fee; native Ed25519.&#8288;<sup><a href="#s7">[7]</a></sup></td><td data-label="Limits">Token-2022 transfer fee taxes the token itself on every transfer.&#8288;<sup><a href="#s8">[8]</a></sup></td></tr>
+              <tr><th scope="row">Sui<br><code class="nowrap">m/44'/784'/0'/0'/0'</code></th><td data-label="Join dust">1 MIST</td><td data-label="Bond &amp; pay">Proposed (wallet only)</td><td data-label="Fee venue">Move pool with quote-asset fee or hook; native Ed25519.</td><td data-label="Limits"><code>TokenPolicy</code> blocks open pools.&#8288;<sup><a href="#s9">[9]</a></sup> DeepBook has no third-party fee hook.&#8288;<sup><a href="#s10">[10]</a></sup></td></tr>
             </tbody>
           </table>
         </div>
@@ -538,15 +538,15 @@
         </figure>
 
         <h3 class="table-title">Why the simple approaches fail</h3>
-        <div class="table-wrap" tabindex="0" role="region" aria-label="Why naive approaches fail">
+        <div class="table-wrap" role="region" aria-label="Why naive approaches fail">
           <table class="w-s">
             <thead><tr><th scope="col">Approach</th><th scope="col">How it breaks</th></tr></thead>
             <tbody>
-              <tr><th scope="row">Central uptime service</th><td>One operator, or one stolen key, decides who gets paid.</td></tr>
-              <tr><th scope="row">Self-reported heartbeats</th><td>Free to fake. One script sends thousands.</td></tr>
-              <tr><th scope="row">Pay every node inside the trade</th><td>The trader pays for every node. At 2,363 nodes the loop outgrows one Ethereum transaction (<a href="#scenarios">Section 6</a>).</td></tr>
-              <tr><th scope="row">ERC-20 transfer tax</th><td>Taxes people for moving their own tokens, breaks pools and bridges, and pays nodes in a token they must sell.</td></tr>
-              <tr><th scope="row">Instant payout on each trade</th><td>The active list is unchecked and the payment is final. Rewards nodes that appear just before a large trade.</td></tr>
+              <tr><th scope="row">Central uptime service</th><td data-label="How it breaks">One operator or stolen key controls payouts.</td></tr>
+              <tr><th scope="row">Self-reported heartbeats</th><td data-label="How it breaks">Trivial to fake with a script.</td></tr>
+              <tr><th scope="row">Pay every node in the trade</th><td data-label="How it breaks">Trader pays O(N) gas; breaks past 2,363 nodes on Ethereum (<a href="#scenarios">Section 6</a>).</td></tr>
+              <tr><th scope="row">ERC-20 transfer tax</th><td data-label="How it breaks">Taxes transfers, breaks pools, pays in a token nodes must sell.</td></tr>
+              <tr><th scope="row">Instant per-trade payout</th><td data-label="How it breaks">Unchecked list, final payout; invites JIT sniping.</td></tr>
             </tbody>
           </table>
         </div>
@@ -717,15 +717,15 @@
         </figure>
 
         <h3 class="table-title">Five attacks</h3>
-        <div class="table-wrap" tabindex="0" role="region" aria-label="Five-attack threat matrix">
+        <div class="table-wrap" role="region" aria-label="Five-attack threat matrix">
           <table class="w-l">
             <thead><tr><th scope="col">Attack</th><th scope="col">Defense</th><th scope="col">What is left</th></tr></thead>
             <tbody>
-              <tr><th scope="row">51% dust cartel<small>Thousands of dust identities vote together.</small></th><td>Votes weigh bond &times; age. 10,000 day-old nodes with $0.01 each hold about 0.001% of the weight against 100 nodes with $1,000 for 90 days.</td><td><span class="risk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" aria-label="Warning" role="img"><path d="M12 3L22 20.5H2Z"/><path d="M12 10v5M12 17.8v.2"/></svg><span>A cartel with real money and patience. Bonds are not locked, so its capital is idle, not lost.</span></span></td></tr>
-              <tr><th scope="row">Container packing<small>One host poses as 1,000 nodes.</small></th><td>Nodes in one subnet split one node&rsquo;s hosting weight. All are challenged in the same second, each for different data.</td><td><span class="risk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" aria-label="Warning" role="img"><path d="M12 3L22 20.5H2Z"/><path d="M12 10v5M12 17.8v.2"/></svg><span>Addresses rented for less than they earn.</span></span></td></tr>
-              <tr><th scope="row">Storage parasite<small>Stores nothing, fetches answers from an honest peer.</small></th><td>Random chunks, with a deadline shorter than a round trip to a peer. Option: scramble each copy with the node&rsquo;s own key.</td><td><span class="risk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" aria-label="Warning" role="img"><path d="M12 3L22 20.5H2Z"/><path d="M12 10v5M12 17.8v.2"/></svg><span>A parasite next to a fast peer. Scrambling fixes it but costs honest nodes work.</span></span></td></tr>
-              <tr><th scope="row">Selective free-rider<small>Serves checkers, ignores users.</small></th><td>Checks look like ordinary traffic. Checkers are revealed only after the epoch.</td><td><span class="risk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" aria-label="Warning" role="img"><path d="M12 3L22 20.5H2Z"/><path d="M12 10v5M12 17.8v.2"/></svg><span>Traffic patterns may still give checkers away.</span></span></td></tr>
-              <tr><th scope="row">Dormant aging and JIT sniping<small>Registers early and sleeps, or appears just before a large trade.</small></th><td>Age grows only at 90% uptime, and a missed epoch cuts it. Pay covers the whole epoch. The epoch&rsquo;s lowest bond counts.</td><td><span class="risk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" aria-label="Warning" role="img"><path d="M12 3L22 20.5H2Z"/><path d="M12 10v5M12 17.8v.2"/></svg><span>An honest node with a long outage also loses age.</span></span></td></tr>
+              <tr><th scope="row">51% dust cartel<small>Dust identities vote together.</small></th><td data-label="Defense">Votes weigh bond &times; age. 10,000 $0.01 day-old nodes hold ~0.001% vs 100 $1,000 90-day nodes.</td><td data-label="What is left"><span class="risk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" aria-label="Warning" role="img"><path d="M12 3L22 20.5H2Z"/><path d="M12 10v5M12 17.8v.2"/></svg><span>A wealthy, patient cartel (unlocked capital is idle, not lost).</span></span></td></tr>
+              <tr><th scope="row">Container packing<small>One host poses as 1,000 nodes.</small></th><td data-label="Defense">Same-subnet nodes split one share; simultaneous unique data challenges.</td><td data-label="What is left"><span class="risk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" aria-label="Warning" role="img"><path d="M12 3L22 20.5H2Z"/><path d="M12 10v5M12 17.8v.2"/></svg><span>IPs rented for less than they earn.</span></span></td></tr>
+              <tr><th scope="row">Storage parasite<small>Fetches answers from a peer.</small></th><td data-label="Defense">Chunk deadlines shorter than peer round-trips; optional key encoding.</td><td data-label="What is left"><span class="risk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" aria-label="Warning" role="img"><path d="M12 3L22 20.5H2Z"/><path d="M12 10v5M12 17.8v.2"/></svg><span>Co-located parasite; encoding adds honest CPU work.</span></span></td></tr>
+              <tr><th scope="row">Selective free-rider<small>Serves checkers, ignores users.</small></th><td data-label="Defense">Probes look like normal traffic; checkers revealed after epoch.</td><td data-label="What is left"><span class="risk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" aria-label="Warning" role="img"><path d="M12 3L22 20.5H2Z"/><path d="M12 10v5M12 17.8v.2"/></svg><span>Traffic patterns may still leak checkers.</span></span></td></tr>
+              <tr><th scope="row">Dormant aging &amp; JIT<small>Sleeps early or joins pre-trade.</small></th><td data-label="Defense">Age needs 90% uptime; missed epochs cut it; lowest epoch bond counts.</td><td data-label="What is left"><span class="risk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" aria-label="Warning" role="img"><path d="M12 3L22 20.5H2Z"/><path d="M12 10v5M12 17.8v.2"/></svg><span>Honest outages also lose age.</span></span></td></tr>
             </tbody>
           </table>
         </div>
@@ -769,14 +769,14 @@
 
         <h3 class="table-title">(a) Monthly average per active node</h3>
         <p class="fine">Daily volume on all four chains &times; 0.50% &times; 30 days &divide; active nodes. Small figure: the 60% hosting bucket alone.</p>
-        <div class="table-wrap" tabindex="0" role="region" aria-label="Monthly average per active node">
+        <div class="table-wrap" role="region" aria-label="Monthly average per active node">
           <table class="w-s num">
-            <thead><tr><th scope="col">Active nodes</th><th scope="col">$100k a day</th><th scope="col">$1M a day</th><th scope="col">$10M a day</th><th scope="col">$50M a day</th></tr></thead>
+            <thead><tr><th scope="col">Active nodes</th><th scope="col">$100k/day</th><th scope="col">$1M/day</th><th scope="col">$10M/day</th><th scope="col">$50M/day</th></tr></thead>
             <tbody>
-              <tr><th scope="row">50</th><td><b>$300</b><small>$180</small></td><td><b>$3,000</b><small>$1,800</small></td><td><b>$30,000</b><small>$18,000</small></td><td><b>$150,000</b><small>$90,000</small></td></tr>
-              <tr><th scope="row">250</th><td><b>$60</b><small>$36</small></td><td><b>$600</b><small>$360</small></td><td><b>$6,000</b><small>$3,600</small></td><td><b>$30,000</b><small>$18,000</small></td></tr>
-              <tr><th scope="row">1,000</th><td><b>$15</b><small>$9</small></td><td><b>$150</b><small>$90</small></td><td><b>$1,500</b><small>$900</small></td><td><b>$7,500</b><small>$4,500</small></td></tr>
-              <tr><th scope="row">5,000</th><td><b>$3</b><small>$1.80</small></td><td><b>$30</b><small>$18</small></td><td><b>$300</b><small>$180</small></td><td><b>$1,500</b><small>$900</small></td></tr>
+              <tr><th scope="row" data-label="Active nodes">50</th><td data-label="$100k / day"><b>$300</b><small>$180</small></td><td data-label="$1M / day"><b>$3,000</b><small>$1,800</small></td><td data-label="$10M / day"><b>$30,000</b><small>$18,000</small></td><td data-label="$50M / day"><b>$150,000</b><small>$90,000</small></td></tr>
+              <tr><th scope="row" data-label="Active nodes">250</th><td data-label="$100k / day"><b>$60</b><small>$36</small></td><td data-label="$1M / day"><b>$600</b><small>$360</small></td><td data-label="$10M / day"><b>$6,000</b><small>$3,600</small></td><td data-label="$50M / day"><b>$30,000</b><small>$18,000</small></td></tr>
+              <tr><th scope="row" data-label="Active nodes">1,000</th><td data-label="$100k / day"><b>$15</b><small>$9</small></td><td data-label="$1M / day"><b>$150</b><small>$90</small></td><td data-label="$10M / day"><b>$1,500</b><small>$900</small></td><td data-label="$50M / day"><b>$7,500</b><small>$4,500</small></td></tr>
+              <tr><th scope="row" data-label="Active nodes">5,000</th><td data-label="$100k / day"><b>$3</b><small>$1.80</small></td><td data-label="$1M / day"><b>$30</b><small>$18</small></td><td data-label="$10M / day"><b>$300</b><small>$180</small></td><td data-label="$50M / day"><b>$1,500</b><small>$900</small></td></tr>
             </tbody>
           </table>
         </div>
@@ -784,29 +784,29 @@
 
         <h3 class="table-title">(b) Trading $1,000,000 with yourself</h3>
         <p class="fine">1.00% fee, split 0.50 / 0.35 / 0.15. Before gas, which makes every result worse.</p>
-        <div class="table-wrap" tabindex="0" role="region" aria-label="Expected value of wash trading">
+        <div class="table-wrap" role="region" aria-label="Expected value of wash trading">
           <table class="w-m num">
-            <thead><tr><th scope="col">Attacker&rsquo;s share of node payouts (<i>s</i>)</th><th scope="col">Fee paid</th><th scope="col">Back as a node</th><th scope="col">Result, trader only</th><th scope="col">Back as creator</th><th scope="col">Result, trader and creator</th></tr></thead>
+            <thead><tr><th scope="col">Attacker share (<i>s</i>)</th><th scope="col">Fee paid</th><th scope="col">Node return</th><th scope="col">Trader net</th><th scope="col">Creator return</th><th scope="col">Trader + creator</th></tr></thead>
             <tbody>
-              <tr><th scope="row">1%</th><td>$10,000</td><td>$50</td><td><b>&minus;$9,950</b><small>&minus;0.995%</small></td><td>$3,500</td><td><b>&minus;$6,450</b><small>&minus;0.645%</small></td></tr>
-              <tr><th scope="row">10%</th><td>$10,000</td><td>$500</td><td><b>&minus;$9,500</b><small>&minus;0.950%</small></td><td>$3,500</td><td><b>&minus;$6,000</b><small>&minus;0.600%</small></td></tr>
-              <tr><th scope="row">50%</th><td>$10,000</td><td>$2,500</td><td><b>&minus;$7,500</b><small>&minus;0.750%</small></td><td>$3,500</td><td><b>&minus;$4,000</b><small>&minus;0.400%</small></td></tr>
-              <tr><th scope="row">100%</th><td>$10,000</td><td>$5,000</td><td><b>&minus;$5,000</b><small>&minus;0.500%</small></td><td>$3,500</td><td><b>&minus;$1,500</b><small>&minus;0.150%</small></td></tr>
+              <tr><th scope="row" data-label="Attacker share (s)">1%</th><td data-label="Fee paid">$10,000</td><td data-label="Back as node">$50</td><td data-label="Trader net"><b>&minus;$9,950</b><small>&minus;0.995%</small></td><td data-label="Back as creator">$3,500</td><td data-label="Trader + creator"><b>&minus;$6,450</b><small>&minus;0.645%</small></td></tr>
+              <tr><th scope="row" data-label="Attacker share (s)">10%</th><td data-label="Fee paid">$10,000</td><td data-label="Back as node">$500</td><td data-label="Trader net"><b>&minus;$9,500</b><small>&minus;0.950%</small></td><td data-label="Back as creator">$3,500</td><td data-label="Trader + creator"><b>&minus;$6,000</b><small>&minus;0.600%</small></td></tr>
+              <tr><th scope="row" data-label="Attacker share (s)">50%</th><td data-label="Fee paid">$10,000</td><td data-label="Back as node">$2,500</td><td data-label="Trader net"><b>&minus;$7,500</b><small>&minus;0.750%</small></td><td data-label="Back as creator">$3,500</td><td data-label="Trader + creator"><b>&minus;$4,000</b><small>&minus;0.400%</small></td></tr>
+              <tr><th scope="row" data-label="Attacker share (s)">100%</th><td data-label="Fee paid">$10,000</td><td data-label="Back as node">$5,000</td><td data-label="Trader net"><b>&minus;$5,000</b><small>&minus;0.500%</small></td><td data-label="Back as creator">$3,500</td><td data-label="Trader + creator"><b>&minus;$1,500</b><small>&minus;0.150%</small></td></tr>
             </tbody>
           </table>
         </div>
 
         <h3 class="table-title">(c) Gas per trade as the network grows</h3>
         <p class="fine">Ethereum bookkeeping only, December 2026 prices. The loop reads an address (2,100) and updates a balance (5,000) per node.&#8288;<sup><a href="#s11">[11]</a></sup> The hook updates one total (5,000), plus a fixed call and transfer cost.</p>
-        <div class="table-wrap" tabindex="0" role="region" aria-label="Gas per trade for a loop and for one write">
+        <div class="table-wrap" role="region" aria-label="Gas per trade for a loop and for one write">
           <table class="w-m num">
-            <thead><tr><th scope="col">Active nodes (<i>N</i>)</th><th scope="col">Pay every node in the trade, O(N)</th><th scope="col">Fits in one transaction?</th><th scope="col">One write in the hook, O(1)</th><th scope="col">Hashes to prove a later claim</th></tr></thead>
+            <thead><tr><th scope="col">Active nodes (<i>N</i>)</th><th scope="col">Loop O(N)</th><th scope="col">Fits 1 tx?</th><th scope="col">Hook O(1)</th><th scope="col">Proof hashes</th></tr></thead>
             <tbody>
-              <tr><th scope="row">10</th><td>71,000</td><td>Yes</td><td>5,000</td><td>4</td></tr>
-              <tr><th scope="row">100</th><td>710,000</td><td>Yes</td><td>5,000</td><td>7</td></tr>
-              <tr><th scope="row">1,000</th><td>7,100,000</td><td>Yes</td><td>5,000</td><td>10</td></tr>
-              <tr><th scope="row">10,000</th><td>71,000,000</td><td><b>No</b></td><td>5,000</td><td>14</td></tr>
-              <tr><th scope="row">100,000</th><td>710,000,000</td><td><b>No</b></td><td>5,000</td><td>17</td></tr>
+              <tr><th scope="row" data-label="Active nodes (N)">10</th><td data-label="Loop O(N) gas">71,000</td><td data-label="Fits in 1 tx?">Yes</td><td data-label="Hook O(1) gas">5,000</td><td data-label="Proof hashes">4</td></tr>
+              <tr><th scope="row" data-label="Active nodes (N)">100</th><td data-label="Loop O(N) gas">710,000</td><td data-label="Fits in 1 tx?">Yes</td><td data-label="Hook O(1) gas">5,000</td><td data-label="Proof hashes">7</td></tr>
+              <tr><th scope="row" data-label="Active nodes (N)">1,000</th><td data-label="Loop O(N) gas">7,100,000</td><td data-label="Fits in 1 tx?">Yes</td><td data-label="Hook O(1) gas">5,000</td><td data-label="Proof hashes">10</td></tr>
+              <tr><th scope="row" data-label="Active nodes (N)">10,000</th><td data-label="Loop O(N) gas">71,000,000</td><td data-label="Fits in 1 tx?"><b>No</b></td><td data-label="Hook O(1) gas">5,000</td><td data-label="Proof hashes">14</td></tr>
+              <tr><th scope="row" data-label="Active nodes (N)">100,000</th><td data-label="Loop O(N) gas">710,000,000</td><td data-label="Fits in 1 tx?"><b>No</b></td><td data-label="Hook O(1) gas">5,000</td><td data-label="Proof hashes">17</td></tr>
             </tbody>
           </table>
         </div>
@@ -821,20 +821,20 @@
           <p class="eyebrow">7 &middot; Open questions</p>
           <h2>What We Do Not Know Yet</h2>
         </div>
-        <div class="table-wrap" tabindex="0" role="region" aria-label="Open RFC questions">
+        <div class="table-wrap" role="region" aria-label="Open RFC questions">
           <table class="w-m">
-            <thead><tr><th scope="col">Question</th><th scope="col">Why it is hard</th><th scope="col">Where to answer</th></tr></thead>
+            <thead><tr><th scope="col">Question</th><th scope="col">Why it is hard</th><th scope="col">Discuss</th></tr></thead>
             <tbody>
-              <tr><th scope="row">Can a node prove it is a separate machine?</th><td>Subnets and providers are only hints. Both can be rented, and splitting weight by subnet penalizes honest data centers.</td><td class="nowrap"><a href="https://github.com/DigitalArsenal/sdn-incentives/issues/new?template=01-attack-vector.md">Attack vector</a></td></tr>
-              <tr><th scope="row">Is bond &times; age fair?</th><td>It stops dust crowds but favors the rich and the early. Caps only soften that.</td><td class="nowrap"><a href="https://github.com/DigitalArsenal/sdn-incentives/issues/new?template=02-active-node-consensus.md">Consensus</a></td></tr>
-              <tr><th scope="row">How does it start safely?</th><td>In the first weeks few nodes have bond or age, so a majority is cheap.</td><td class="nowrap"><a href="https://github.com/DigitalArsenal/sdn-incentives/issues/new?template=02-active-node-consensus.md">Consensus</a></td></tr>
-              <tr><th scope="row">Where does the random seed come from?</th><td>All four chains need the same one. Whoever helps make it may nudge it.</td><td class="nowrap"><a href="https://github.com/DigitalArsenal/sdn-incentives/issues/new?template=02-active-node-consensus.md">Consensus</a></td></tr>
-              <tr><th scope="row">How long are the epoch and the dispute window?</th><td>Short pays sooner. Long gives more time to find errors.</td><td class="nowrap"><a href="https://github.com/DigitalArsenal/sdn-incentives/issues/new?template=02-active-node-consensus.md">Consensus</a></td></tr>
-              <tr><th scope="row">How are bonds on four chains compared?</th><td>Adding BTC, ETH, SOL and SUI needs prices. Any price source can be attacked.</td><td class="nowrap"><a href="https://github.com/DigitalArsenal/sdn-incentives/issues/new?template=03-multichain-mechanics.md">Multichain</a></td></tr>
-              <tr><th scope="row">Which Bitcoin L2, and what if it closes?</th><td>Each has its own bridge and operators.</td><td class="nowrap"><a href="https://github.com/DigitalArsenal/sdn-incentives/issues/new?template=03-multichain-mechanics.md">Multichain</a></td></tr>
-              <tr><th scope="row">What if trading moves to a pool without the fee?</th><td>Anyone can open one. Locked liquidity keeps the official pool deep, not exclusive.</td><td class="nowrap"><a href="https://github.com/DigitalArsenal/sdn-incentives/issues/new?template=04-launchpad-economics.md">Launchpad</a></td></tr>
-              <tr><th scope="row">Are 60/40, 90% and 0.50/0.35/0.15 right?</th><td>They are starting points, not results.</td><td class="nowrap"><a href="https://github.com/DigitalArsenal/sdn-incentives/issues/new?template=04-launchpad-economics.md">Launchpad</a></td></tr>
-              <tr><th scope="row">What does the law say?</th><td>It differs by country. No legal review has been published.</td><td class="nowrap"><a href="https://github.com/DigitalArsenal/sdn-incentives/issues/new?template=05-general-feedback.md">General</a></td></tr>
+              <tr><th scope="row">Proving separate machines?</th><td data-label="Why it is hard">Subnets can be rented; splitting penalizes honest data centers.</td><td class="nowrap" data-label="Discuss"><a href="https://github.com/DigitalArsenal/sdn-incentives/issues/new?template=01-attack-vector.md">Attack vector</a></td></tr>
+              <tr><th scope="row">Is bond &times; age fair?</th><td data-label="Why it is hard">Stops dust crowds, favors early wealth; caps only soften it.</td><td class="nowrap" data-label="Discuss"><a href="https://github.com/DigitalArsenal/sdn-incentives/issues/new?template=02-active-node-consensus.md">Consensus</a></td></tr>
+              <tr><th scope="row">Safe network bootstrap?</th><td data-label="Why it is hard">Early on, few nodes have bond or age, so majority is cheap.</td><td class="nowrap" data-label="Discuss"><a href="https://github.com/DigitalArsenal/sdn-incentives/issues/new?template=02-active-node-consensus.md">Consensus</a></td></tr>
+              <tr><th scope="row">Shared random seed?</th><td data-label="Why it is hard">All four chains need one seed; contributors could bias it.</td><td class="nowrap" data-label="Discuss"><a href="https://github.com/DigitalArsenal/sdn-incentives/issues/new?template=02-active-node-consensus.md">Consensus</a></td></tr>
+              <tr><th scope="row">Epoch &amp; dispute length?</th><td data-label="Why it is hard">Shorter pays faster; longer catches more errors.</td><td class="nowrap" data-label="Discuss"><a href="https://github.com/DigitalArsenal/sdn-incentives/issues/new?template=02-active-node-consensus.md">Consensus</a></td></tr>
+              <tr><th scope="row">Comparing four-chain bonds?</th><td data-label="Why it is hard">Summing BTC, ETH, SOL and SUI needs attackable price feeds.</td><td class="nowrap" data-label="Discuss"><a href="https://github.com/DigitalArsenal/sdn-incentives/issues/new?template=03-multichain-mechanics.md">Multichain</a></td></tr>
+              <tr><th scope="row">Which Bitcoin L2?</th><td data-label="Why it is hard">Each adds bridge risk and could shut down.</td><td class="nowrap" data-label="Discuss"><a href="https://github.com/DigitalArsenal/sdn-incentives/issues/new?template=03-multichain-mechanics.md">Multichain</a></td></tr>
+              <tr><th scope="row">Fee-free rival pools?</th><td data-label="Why it is hard">Locked liquidity deepens the official pool, not exclusivity.</td><td class="nowrap" data-label="Discuss"><a href="https://github.com/DigitalArsenal/sdn-incentives/issues/new?template=04-launchpad-economics.md">Launchpad</a></td></tr>
+              <tr><th scope="row">Are 60/40, 90%, 0.50/0.35/0.15 right?</th><td data-label="Why it is hard">Starting guesses, not proven optima.</td><td class="nowrap" data-label="Discuss"><a href="https://github.com/DigitalArsenal/sdn-incentives/issues/new?template=04-launchpad-economics.md">Launchpad</a></td></tr>
+              <tr><th scope="row">Legal treatment?</th><td data-label="Why it is hard">Varies by country; no legal review published.</td><td class="nowrap" data-label="Discuss"><a href="https://github.com/DigitalArsenal/sdn-incentives/issues/new?template=05-general-feedback.md">General</a></td></tr>
             </tbody>
           </table>
         </div>
